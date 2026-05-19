@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIRADA CULTURAL SP — Manual da Cidade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Barlow+Condensed:ital,wght@0,300;0,600;0,700;0,900;1,900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  /* PALETA SEMENTE */
+  --off-white:#fff3be;
+  --verde-escuro:#1d3919;
+  --verde-claro:#c6ffa3;
+  --coral:#de604c;
+  --marrom:#4b2415;
+  --preto:#000000;
+  --branco:#ffffff;
+  --cinza:#545454;
+
+  /* FUNCIONAIS */
+  --bg:var(--off-white);
+  --principal:var(--verde-escuro);
+  --acento:var(--coral);
+  --suave:var(--verde-claro);
+  --terra:var(--marrom);
+  --texto:#1a1a0f;
+  --texto-muted:#4a4a35;
+}
+
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{
+  background:var(--bg);color:var(--texto);
+  font-family:'Space Mono',monospace;
+  cursor:none;overflow-x:hidden
+}
+
+/* CURSOR */
+#cursor{
+  position:fixed;width:12px;height:12px;background:var(--principal);
+  border-radius:50%;pointer-events:none;z-index:9999;
+  transform:translate(-50%,-50%);
+  transition:width 0.2s,height 0.2s,background 0.2s
+}
+#cursor-trail{
+  position:fixed;width:30px;height:30px;border:1.5px solid var(--principal);
+  border-radius:50%;pointer-events:none;z-index:9998;
+  transform:translate(-50%,-50%);transition:all 0.12s ease;opacity:0.4
+}
+
+/* NOISE ORGÂNICO */
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:1;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity:0.22
+}
+
+/* ==================== NAV ==================== */
+#nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:22px 6vw;transition:all 0.3s
+}
+#nav.scrolled{
+  background:rgba(255,243,190,0.94);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  padding:14px 6vw;border-bottom:1px solid rgba(29,57,25,0.15)
+}
+.nav-logo{
+  font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:3px;
+  cursor:pointer;text-decoration:none;color:var(--principal)
+}
+.nav-logo span{color:var(--coral)}
+.nav-links{display:flex;gap:28px;align-items:center}
+.nav-link{
+  font-family:'Space Mono',monospace;font-size:10px;letter-spacing:3px;
+  text-transform:uppercase;color:var(--texto-muted);cursor:pointer;
+  background:none;border:none;transition:color 0.2s
+}
+.nav-link:hover{color:var(--principal)}
+.nav-cta{
+  font-family:'Space Mono',monospace;font-size:10px;letter-spacing:2px;
+  text-transform:uppercase;padding:8px 18px;
+  border:1.5px solid var(--principal);color:var(--principal);cursor:pointer;
+  background:none;transition:all 0.2s
+}
+.nav-cta:hover{background:var(--principal);color:var(--bg)}
+.nav-hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.nav-hamburger span{width:24px;height:1.5px;background:var(--principal);display:block}
+
+/* ==================== HERO ==================== */
+#hero{
+  position:relative;min-height:100vh;
+  display:flex;flex-direction:column;justify-content:center;
+  align-items:flex-start;padding:120px 6vw 80px;overflow:hidden;z-index:10;
+  background:var(--principal)
+}
+/* grid orgânico */
+.hero-grid{
+  position:absolute;inset:0;z-index:1;
+  background-image:
+    linear-gradient(rgba(198,255,163,0.06) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(198,255,163,0.06) 1px,transparent 1px);
+  background-size:64px 64px;
+  animation:gridMove 24s linear infinite
+}
+@keyframes gridMove{from{background-position:0 0}to{background-position:64px 64px}}
+
+.hero-glow{
+  position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:
+    radial-gradient(ellipse 80% 70% at 75% 50%,rgba(222,96,76,0.09) 0%,transparent 55%),
+    radial-gradient(ellipse 50% 50% at 15% 80%,rgba(198,255,163,0.07) 0%,transparent 50%)
+}
+
+.hero-stamp{
+  position:absolute;right:6vw;top:50%;transform:translateY(-50%) rotate(4deg);
+  border:3px solid rgba(198,255,163,0.25);padding:14px 22px;z-index:5;
+  font-family:'Bebas Neue',sans-serif;font-size:12px;letter-spacing:4px;
+  color:rgba(198,255,163,0.3);text-transform:uppercase
+}
+.hero-stamp::before{content:'';position:absolute;inset:5px;border:1px solid rgba(198,255,163,0.12)}
+
+.hero-eyebrow{
+  font-family:'Space Mono',monospace;font-size:11px;letter-spacing:5px;
+  text-transform:uppercase;color:var(--verde-claro);margin-bottom:2rem;
+  position:relative;z-index:10;display:flex;align-items:center;gap:16px
+}
+.hero-eyebrow::before{content:'';width:40px;height:1px;background:var(--verde-claro)}
+.blink{animation:blink 2s step-end infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+.hero-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(82px,14vw,210px);
+  line-height:0.87;letter-spacing:-2px;
+  color:var(--off-white);position:relative;z-index:10
+}
+.hero-title .t-accent{color:var(--verde-claro);display:inline-block;position:relative}
+.hero-title .t-accent::after{
+  content:attr(data-text);position:absolute;left:3px;top:3px;
+  color:var(--coral);z-index:-1;
+  clip-path:polygon(0 40%,100% 40%,100% 65%,0 65%);
+  animation:glitch1 5s infinite
+}
+@keyframes glitch1{
+  0%,88%,100%{clip-path:polygon(0 40%,100% 40%,100% 65%,0 65%);transform:translate(0)}
+  89%{clip-path:polygon(0 18%,100% 18%,100% 42%,0 42%);transform:translate(-4px)}
+  91%{clip-path:polygon(0 58%,100% 58%,100% 78%,0 78%);transform:translate(4px)}
+  93%{clip-path:polygon(0 40%,100% 40%,100% 65%,0 65%);transform:translate(0)}
+}
+.hero-title .t-thin{
+  font-family:'Barlow Condensed',sans-serif;font-weight:300;
+  font-size:0.42em;letter-spacing:12px;text-transform:uppercase;
+  color:rgba(255,243,190,0.45);display:block;margin-top:8px
+}
+
+.hero-meta{
+  position:relative;z-index:10;margin-top:3rem;
+  display:flex;align-items:flex-end;gap:2.5rem;flex-wrap:wrap
+}
+.hero-date{
+  font-family:'Bebas Neue',sans-serif;font-size:clamp(14px,1.8vw,20px);
+  letter-spacing:4px;color:var(--verde-claro);
+  border-left:2px solid var(--verde-claro);padding-left:14px;line-height:1.6
+}
+.hero-cta{
+  background:var(--coral);color:var(--off-white);
+  font-family:'Space Mono',monospace;font-size:11px;font-weight:700;
+  letter-spacing:3px;text-transform:uppercase;
+  padding:15px 30px;border:none;cursor:pointer;
+  clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));
+  transition:all 0.18s;text-decoration:none;display:inline-block
+}
+.hero-cta:hover{background:var(--verde-claro);color:var(--principal);transform:translate(-2px,-2px)}
+
+/* TICKER */
+.ticker{
+  position:absolute;bottom:0;left:0;right:0;z-index:10;
+  background:var(--coral);padding:9px 0;overflow:hidden;display:flex
+}
+.ticker-track{
+  display:flex;gap:0;white-space:nowrap;
+  animation:ticker 30s linear infinite
+}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker-item{
+  font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:3px;
+  color:var(--off-white);padding:0 26px
+}
+.ticker-item::after{content:'✦';margin-left:26px;opacity:0.7}
+
+/* ==================== MANIFESTO ==================== */
+#manifesto{
+  padding:100px 6vw;position:relative;z-index:10;
+  background:var(--bg);
+  border-bottom:1px solid rgba(29,57,25,0.12)
+}
+.manifesto-kicker{
+  font-family:'Space Mono',monospace;font-size:11px;letter-spacing:5px;
+  text-transform:uppercase;color:var(--coral);margin-bottom:2rem
+}
+.manifesto-body{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(32px,5.5vw,72px);
+  line-height:1.07;letter-spacing:-0.5px;max-width:1000px;color:var(--principal)
+}
+.manifesto-body em{
+  font-style:italic;color:var(--coral);
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:900;font-size:0.9em
+}
+.manifesto-body .dim{color:rgba(29,57,25,0.35)}
+.manifesto-aside{
+  margin-top:48px;display:flex;gap:48px;flex-wrap:wrap
+}
+.manifesto-stat{
+  border-left:2px solid var(--verde-claro);padding-left:20px;
+  background:rgba(29,57,25,0.04);padding:16px 20px
+}
+.ms-num{font-family:'Bebas Neue',sans-serif;font-size:52px;line-height:1;color:var(--principal)}
+.ms-label{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--texto-muted)}
+
+/* ==================== SECTIONS COMMON ==================== */
+.sec-pad{padding:80px 6vw;position:relative;z-index:10}
+.sec-header{margin-bottom:56px}
+.sec-label{
+  font-family:'Space Mono',monospace;font-size:11px;letter-spacing:5px;
+  text-transform:uppercase;color:var(--coral);margin-bottom:10px
+}
+.sec-title{
+  font-family:'Bebas Neue',sans-serif;font-size:clamp(44px,7vw,88px);
+  line-height:0.95;letter-spacing:-1px;color:var(--principal)
+}
+
+/* ==================== ZONAS ==================== */
+#zonas{background:var(--principal);padding:80px 0 0}
+#zonas .sec-header{padding:0 6vw}
+#zonas .sec-label{color:var(--verde-claro)}
+#zonas .sec-title{color:var(--off-white)}
+
+.zonas-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:2px;margin-top:48px
+}
+.zona-card{
+  position:relative;overflow:hidden;cursor:pointer;
+  height:420px;display:flex;flex-direction:column;
+  justify-content:flex-end;padding:30px;
+  transition:transform 0.35s ease
+}
+.zona-card:hover{transform:scale(1.02);z-index:5}
+.zona-card:hover .zona-overlay{opacity:0.4}
+.zona-card:hover .zona-num{opacity:1;transform:translate(0,0)}
+.zona-card:hover .zona-tag{opacity:1;transform:translateY(0)}
+
+/* ZONAS — Paleta Semente adaptada */
+.zona-centro{background:#0f2210}
+.zona-centro::before{content:'';position:absolute;inset:0;z-index:1;
+  background:linear-gradient(155deg,#0a1a0c 0%,rgba(198,255,163,0.06) 50%,rgba(222,96,76,0.12) 100%)}
+.zona-centro .za{color:var(--verde-claro)}
+.zona-centro .zl{background:var(--verde-claro)}
+
+.zona-leste{background:#1a0c08}
+.zona-leste::before{content:'';position:absolute;inset:0;z-index:1;
+  background:linear-gradient(155deg,#150906 0%,rgba(222,96,76,0.1) 50%,rgba(75,36,21,0.2) 100%)}
+.zona-leste .za{color:var(--coral)}
+.zona-leste .zl{background:var(--coral)}
+
+.zona-norte{background:#0d1f0d}
+.zona-norte::before{content:'';position:absolute;inset:0;z-index:1;
+  background:linear-gradient(155deg,#091509 0%,rgba(29,57,25,0.4) 50%,rgba(198,255,163,0.08) 100%)}
+.zona-norte .za{color:#a8e87a}
+.zona-norte .zl{background:#a8e87a}
+
+.zona-oeste{background:#1e1008}
+.zona-oeste::before{content:'';position:absolute;inset:0;z-index:1;
+  background:linear-gradient(155deg,#180d06 0%,rgba(75,36,21,0.3) 50%,rgba(222,96,76,0.1) 100%)}
+.zona-oeste .za{color:#f0a88a}
+.zona-oeste .zl{background:#f0a88a}
+
+.zona-sul{background:#0a1a10}
+.zona-sul::before{content:'';position:absolute;inset:0;z-index:1;
+  background:linear-gradient(155deg,#081410 0%,rgba(198,255,163,0.05) 50%,rgba(29,57,25,0.3) 100%)}
+.zona-sul .za{color:#d4f5a0}
+.zona-sul .zl{background:#d4f5a0}
+
+.zona-overlay{
+  position:absolute;inset:0;z-index:2;opacity:0.85;transition:opacity 0.35s;
+  background:linear-gradient(to top,rgba(0,0,0,0.96) 0%,rgba(0,0,0,0.5) 55%,transparent 100%)
+}
+.zona-circle{position:absolute;border-radius:50%;z-index:1;pointer-events:none;opacity:0.04}
+.zona-num{
+  position:absolute;top:18px;right:18px;z-index:3;
+  font-family:'Bebas Neue',sans-serif;font-size:90px;line-height:1;
+  opacity:0.05;transform:translate(10px,-10px);transition:all 0.4s;color:white
+}
+.zona-content{position:relative;z-index:3}
+.zona-region{
+  font-family:'Space Mono',monospace;font-size:10px;letter-spacing:4px;
+  text-transform:uppercase;opacity:0.4;color:white;margin-bottom:8px
+}
+.zona-name{font-family:'Bebas Neue',sans-serif;font-size:46px;line-height:1;margin-bottom:12px}
+.zona-desc{
+  font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:300;
+  opacity:0.55;line-height:1.6;margin-bottom:16px;color:white
+}
+.zona-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.zona-tag{
+  font-family:'Space Mono',monospace;font-size:9px;letter-spacing:2px;
+  text-transform:uppercase;padding:4px 10px;border:1px solid currentColor;
+  opacity:0;transform:translateY(8px);transition:all 0.28s
+}
+.zona-card:hover .zona-tag:nth-child(1){transition-delay:0s;opacity:1;transform:translateY(0)}
+.zona-card:hover .zona-tag:nth-child(2){transition-delay:0.06s;opacity:1;transform:translateY(0)}
+.zona-card:hover .zona-tag:nth-child(3){transition-delay:0.12s;opacity:1;transform:translateY(0)}
+.zona-line{height:2px;width:40px}
+
+/* ==================== PROGRAMAÇÃO ==================== */
+#programacao{background:var(--bg);padding:80px 6vw;z-index:10;position:relative}
+.prog-tabs{
+  display:flex;gap:0;margin-bottom:40px;
+  border-bottom:1.5px solid rgba(29,57,25,0.15);
+  overflow-x:auto;scrollbar-width:none
+}
+.prog-tabs::-webkit-scrollbar{display:none}
+.prog-tab{
+  font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:2px;
+  padding:12px 22px;cursor:pointer;border-bottom:2px solid transparent;
+  color:rgba(29,57,25,0.35);transition:all 0.2s;white-space:nowrap;
+  background:none;border-left:none;border-right:none;border-top:none
+}
+.prog-tab.active,.prog-tab:hover{color:var(--principal);border-bottom-color:var(--coral)}
+
+/* sub-tabs locais */
+.local-tabs{
+  display:flex;gap:6px;margin-bottom:24px;
+  flex-wrap:wrap
+}
+.local-tab{
+  font-family:'Space Mono',monospace;font-size:9px;letter-spacing:2px;
+  text-transform:uppercase;padding:6px 14px;cursor:pointer;
+  border:1px solid rgba(29,57,25,0.2);color:var(--texto-muted);
+  background:none;transition:all 0.2s;white-space:nowrap
+}
+.local-tab.active,.local-tab:hover{
+  background:var(--principal);color:var(--bg);border-color:var(--principal)
+}
+
+/* dia toggle */
+.dia-row{display:flex;gap:0;margin-bottom:32px;border:1.5px solid rgba(29,57,25,0.2);display:inline-flex}
+.dia-btn{
+  font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:2px;
+  padding:10px 24px;cursor:pointer;background:none;border:none;
+  color:var(--texto-muted);transition:all 0.2s
+}
+.dia-btn.active{background:var(--principal);color:var(--bg)}
+
+.prog-count{
+  font-family:'Space Mono',monospace;font-size:10px;letter-spacing:3px;
+  text-transform:uppercase;color:var(--texto-muted);margin-bottom:16px
+}
+.prog-count span{color:var(--principal);font-size:13px;font-weight:700}
+
+.prog-grid{display:grid;gap:1px}
+.prog-item{
+  display:grid;grid-template-columns:88px 1fr auto;
+  align-items:center;gap:20px;padding:18px 20px;
+  background:rgba(29,57,25,0.025);
+  border-left:2px solid transparent;transition:all 0.18s;cursor:pointer
+}
+.prog-item:hover{background:rgba(29,57,25,0.07);border-left-color:var(--coral)}
+.prog-hora{
+  font-family:'Bebas Neue',sans-serif;font-size:26px;
+  letter-spacing:1px;color:rgba(29,57,25,0.4)
+}
+.prog-artista{
+  font-family:'Barlow Condensed',sans-serif;font-weight:700;
+  font-size:20px;letter-spacing:0.5px;color:var(--principal);margin-bottom:3px
+}
+.prog-local-txt{
+  font-family:'Space Mono',monospace;font-size:9px;letter-spacing:2px;
+  color:var(--texto-muted);text-transform:uppercase
+}
+.prog-dia-badge{
+  font-family:'Space Mono',monospace;font-size:9px;letter-spacing:2px;
+  text-transform:uppercase;padding:4px 10px;border:1px solid;white-space:nowrap;flex-shrink:0
+}
+.badge-23{color:var(--coral);border-color:var(--coral)}
+.badge-24{color:var(--principal);border-color:var(--principal)}
+
+/* ==================== COUNTDOWN ==================== */
+#countdown{
+  padding:80px 6vw;position:relative;z-index:10;
+  background:var(--coral);color:var(--off-white);overflow:hidden
+}
+#countdown::before{
+  content:'VIRADA';position:absolute;right:-2vw;top:50%;
+  transform:translateY(-50%);pointer-events:none;
+  font-family:'Bebas Neue',sans-serif;font-size:22vw;
+  opacity:0.07;letter-spacing:-4px;line-height:1
+}
+.cd-inner{position:relative;z-index:2}
+.cd-label{
+  font-family:'Space Mono',monospace;font-size:11px;letter-spacing:5px;
+  text-transform:uppercase;opacity:0.7;margin-bottom:2rem
+}
+.cd-row{display:flex;flex-wrap:wrap;gap:0}
+.cd-block{
+  text-align:center;padding:0 36px 0 0;margin-right:36px;
+  border-right:2px solid rgba(255,243,190,0.22)
+}
+.cd-block:last-child{border-right:none}
+.cd-num{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(64px,11vw,128px);
+  line-height:1;display:block
+}
+.cd-unit{
+  font-family:'Space Mono',monospace;font-size:11px;letter-spacing:4px;
+  text-transform:uppercase;opacity:0.6
+}
+
+/* ==================== MAPA ==================== */
+#mapa{background:var(--bg);padding:80px 6vw;position:relative;z-index:10}
+.mapa-layout{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.mapa-svg-wrap{
+  background:rgba(29,57,25,0.04);
+  border:1px solid rgba(29,57,25,0.1);padding:32px
+}
+.mapa-desc{
+  font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:300;
+  color:var(--texto-muted);line-height:1.75;margin-bottom:32px
+}
+.zona-list{display:flex;flex-direction:column;gap:10px}
+.zona-list-item{
+  display:flex;align-items:center;gap:16px;padding:16px;cursor:pointer;
+  transition:all 0.2s;border:1px solid transparent
+}
+.zona-list-item:hover{
+  background:rgba(29,57,25,0.06);
+  border-color:rgba(29,57,25,0.12)
+}
+.zli-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.zli-name{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:1px;flex:1;color:var(--principal)}
+.zli-count{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--texto-muted);text-transform:uppercase}
+.zli-count strong{color:var(--principal);font-size:13px;font-weight:700;margin-right:4px}
+
+/* ==================== MODAL ==================== */
+#modal{
+  display:none;position:fixed;inset:0;z-index:1000;
+  background:rgba(10,20,10,0.92);backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  align-items:center;justify-content:center;padding:24px
+}
+#modal.open{display:flex}
+.modal-inner{
+  background:var(--off-white);max-width:640px;width:100%;
+  max-height:88vh;overflow-y:auto;padding:40px;position:relative;
+  border:1px solid rgba(29,57,25,0.12)
+}
+.modal-inner::-webkit-scrollbar{width:4px}
+.modal-inner::-webkit-scrollbar-track{background:transparent}
+.modal-inner::-webkit-scrollbar-thumb{background:var(--coral);border-radius:2px}
+.modal-close{
+  position:absolute;top:20px;right:20px;background:none;border:none;
+  color:var(--texto-muted);font-size:16px;cursor:pointer;
+  font-family:'Space Mono',monospace;letter-spacing:2px;transition:color 0.2s
+}
+.modal-close:hover{color:var(--coral)}
+.modal-title{font-family:'Bebas Neue',sans-serif;font-size:52px;margin-bottom:6px;color:var(--principal)}
+.modal-kicker{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:3px;color:var(--texto-muted);text-transform:uppercase;margin-bottom:24px}
+.modal-desc{font-family:'Barlow Condensed',sans-serif;font-size:17px;font-weight:300;color:var(--texto-muted);line-height:1.7;margin-bottom:28px}
+.modal-meta{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:28px}
+.mm-label{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--texto-muted);text-transform:uppercase;margin-bottom:6px}
+.mm-val{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:600;color:var(--principal)}
+.modal-evt-label{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--texto-muted);margin-bottom:16px}
+.modal-event{padding:14px;border-left:2px solid var(--coral);margin-bottom:8px;background:rgba(29,57,25,0.04)}
+.me-time{font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--coral)}
+.me-name{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:19px;color:var(--principal);margin:2px 0}
+.me-local{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--texto-muted);text-transform:uppercase}
+.me-data{font-family:'Space Mono',monospace;font-size:9px;color:var(--coral);margin-top:3px}
+
+/* ==================== FOOTER ==================== */
+#footer{
+  padding:64px 6vw 40px;position:relative;z-index:10;
+  background:var(--principal);
+}
+.footer-top{
+  display:flex;justify-content:space-between;
+  align-items:flex-start;margin-bottom:56px;gap:40px;flex-wrap:wrap
+}
+.footer-brand{font-family:'Bebas Neue',sans-serif;font-size:52px;letter-spacing:-1px;line-height:1;color:var(--off-white)}
+.footer-brand span{color:var(--verde-claro)}
+.footer-tag{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:3px;color:rgba(255,243,190,0.35);text-transform:uppercase;margin-top:10px}
+.footer-links{display:flex;gap:28px;flex-wrap:wrap;align-items:center}
+.footer-link{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,243,190,0.45);text-decoration:none;transition:color 0.2s;background:none;border:none;cursor:pointer}
+.footer-link:hover{color:var(--verde-claro)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:2px;color:rgba(255,243,190,0.22);text-transform:uppercase;flex-wrap:wrap;gap:12px}
+.footer-dot{color:var(--verde-claro)}
+
+/* ==================== RESPONSIVE ==================== */
+@media(max-width:900px){.mapa-layout{grid-template-columns:1fr}.hero-stamp{display:none}}
+@media(max-width:768px){
+  .zonas-grid{grid-template-columns:1fr}.zona-card{height:300px}
+  .nav-links{display:none}.nav-hamburger{display:flex}
+  .prog-item{grid-template-columns:72px 1fr;gap:12px}.prog-dia-badge{display:none}
+  .footer-top{flex-direction:column}.modal-meta{grid-template-columns:1fr}
+  .cd-block{padding:0 20px 0 0;margin-right:20px}
+}
+@media(max-width:480px){
+  .sec-title{font-size:clamp(38px,10vw,60px)}
+  .prog-hora{font-size:20px}.prog-artista{font-size:17px}
+  .modal-inner{padding:28px 20px}.modal-title{font-size:38px}
+  .manifesto-aside{gap:24px}
+}
+
+.fade-in{opacity:0;transform:translateY(24px);transition:opacity 0.65s ease,transform 0.65s ease}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-trail"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a class="nav-logo" href="#">VIRADA<span>SP</span></a>
+  <div class="nav-links">
+    <button class="nav-link" onclick="goTo('#zonas')">Zonas</button>
+    <button class="nav-link" onclick="goTo('#programacao')">Programação</button>
+    <button class="nav-link" onclick="goTo('#mapa')">Mapa</button>
+    <button class="nav-link" onclick="goTo('#manifesto')">Manifesto</button>
+    <button class="nav-cta" id="nav-cta" onclick="goTo('#countdown')">Carregando...</button>
+  </div>
+  <button class="nav-hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-stamp">EDIÇÃO 2025<br>COBERTURA<br>ALTERNATIVA</div>
+  <div class="hero-eyebrow"><span class="blink">●</span> TRANSMISSÃO AO VIVO — SP MODO VIRADA</div>
+  <h1 class="hero-title">
+    <span class="t-accent" data-text="VIRADA">VIRADA</span><br>CULTURAL
+    <span class="t-thin">São Paulo — Cidade Toda Palco</span>
+  </h1>
+  <div class="hero-meta">
+    <div class="hero-date">23 — 24 MAIO 2025<br>24H ININTERRUPTAS</div>
+    <a href="#" class="hero-cta" onclick="goTo('#zonas');return false">Explorar Regiões →</a>
+  </div>
+  <div class="ticker">
+    <div class="ticker-track">
+      <span class="ticker-item">ZONA SUL</span><span class="ticker-item">ZONA LESTE</span>
+      <span class="ticker-item">CENTRO</span><span class="ticker-item">ZONA NORTE</span>
+      <span class="ticker-item">ZONA OESTE</span><span class="ticker-item">315 EVENTOS</span>
+      <span class="ticker-item">SP OCUPA A CIDADE</span><span class="ticker-item">ENTRADA GRATUITA</span>
+      <span class="ticker-item">ZONA SUL</span><span class="ticker-item">ZONA LESTE</span>
+      <span class="ticker-item">CENTRO</span><span class="ticker-item">ZONA NORTE</span>
+      <span class="ticker-item">ZONA OESTE</span><span class="ticker-item">315 EVENTOS</span>
+      <span class="ticker-item">SP OCUPA A CIDADE</span><span class="ticker-item">ENTRADA GRATUITA</span>
+    </div>
+  </div>
+</section>
+
+<!-- MANIFESTO -->
+<section id="manifesto">
+  <div class="manifesto-kicker fade-in">// manifesto</div>
+  <p class="manifesto-body fade-in">
+    A cidade <em>inteira</em> vira palco.<br>
+    <span class="dim">Mas cada região vive</span><br>
+    a cultura de <em>um jeito diferente.</em><br>
+    <span class="dim">Esse é o nosso</span> manual.
+  </p>
+  <div class="manifesto-aside fade-in">
+    <div class="manifesto-stat">
+      <div class="ms-num">315</div>
+      <div class="ms-label">Atrações confirmadas</div>
+    </div>
+    <div class="manifesto-stat">
+      <div class="ms-num">5</div>
+      <div class="ms-label">Regiões da cidade</div>
+    </div>
+    <div class="manifesto-stat">
+      <div class="ms-num">24h</div>
+      <div class="ms-label">De arte ininterrupta</div>
+    </div>
+  </div>
+</section>
+
+<!-- ZONAS -->
+<section id="zonas">
+  <div class="sec-header fade-in">
+    <div class="sec-label">// 05 regiões</div>
+    <h2 class="sec-title">DESBLOQUEIE<br>A CIDADE</h2>
+  </div>
+  <div class="zonas-grid">
+
+    <div class="zona-card zona-centro" onclick="openModal('Centro')">
+      <div class="zona-circle" style="width:520px;height:520px;top:-200px;right:-150px;background:#c6ffa3"></div>
+      <div class="zona-overlay"></div>
+      <div class="zona-num">01</div>
+      <div class="zona-content">
+        <div class="zona-region">Região 01</div>
+        <div class="zona-name za">CENTRO</div>
+        <div class="zona-desc">Caos organizado. Concreto e luz. Multidão como obra de arte viva.</div>
+        <div class="zona-tags">
+          <span class="zona-tag za">Forró 24h</span>
+          <span class="zona-tag za">Jazz</span>
+          <span class="zona-tag za">Teatro</span>
+        </div>
+        <div class="zona-line zl"></div>
+      </div>
+    </div>
+
+    <div class="zona-card zona-leste" onclick="openModal('Zona Leste')">
+      <div class="zona-circle" style="width:360px;height:360px;bottom:-60px;left:-80px;background:#de604c"></div>
+      <div class="zona-overlay"></div>
+      <div class="zona-num">02</div>
+      <div class="zona-content">
+        <div class="zona-region">Região 02</div>
+        <div class="zona-name za">ZONA LESTE</div>
+        <div class="zona-desc">Arte de rua. Resistência visual. Uma cena que sempre existiu.</div>
+        <div class="zona-tags">
+          <span class="zona-tag za">Gospel</span>
+          <span class="zona-tag za">Hip Hop</span>
+          <span class="zona-tag za">Funk</span>
+        </div>
+        <div class="zona-line zl"></div>
+      </div>
+    </div>
+
+    <div class="zona-card zona-norte" onclick="openModal('Zona Norte')">
+      <div class="zona-circle" style="width:320px;height:320px;top:-60px;left:-50px;background:#a8e87a"></div>
+      <div class="zona-overlay"></div>
+      <div class="zona-num">03</div>
+      <div class="zona-content">
+        <div class="zona-region">Região 03</div>
+        <div class="zona-name za">ZONA NORTE</div>
+        <div class="zona-desc">Tradição que evolui. Cultura popular com olho no futuro.</div>
+        <div class="zona-tags">
+          <span class="zona-tag za">Samba</span>
+          <span class="zona-tag za">Eletrônico</span>
+          <span class="zona-tag za">Rock</span>
+        </div>
+        <div class="zona-line zl"></div>
+      </div>
+    </div>
+
+    <div class="zona-card zona-oeste" onclick="openModal('Zona Oeste')">
+      <div class="zona-circle" style="width:400px;height:400px;bottom:-120px;right:-100px;background:#f0a88a"></div>
+      <div class="zona-overlay"></div>
+      <div class="zona-num">04</div>
+      <div class="zona-content">
+        <div class="zona-region">Região 04</div>
+        <div class="zona-name za">ZONA OESTE</div>
+        <div class="zona-desc">Experimental. Metal. Audiovisual. O futuro acontecendo agora.</div>
+        <div class="zona-tags">
+          <span class="zona-tag za">Metal</span>
+          <span class="zona-tag za">Rock</span>
+          <span class="zona-tag za">Eletrônico</span>
+        </div>
+        <div class="zona-line zl"></div>
+      </div>
+    </div>
+
+    <div class="zona-card zona-sul" onclick="openModal('Zona Sul')">
+      <div class="zona-circle" style="width:420px;height:420px;top:-100px;right:-100px;background:#d4f5a0"></div>
+      <div class="zona-overlay"></div>
+      <div class="zona-num">05</div>
+      <div class="zona-content">
+        <div class="zona-region">Região 05</div>
+        <div class="zona-name za">ZONA SUL</div>
+        <div class="zona-desc">Periferia que pauta. Forró, sertanejo e muito movimento.</div>
+        <div class="zona-tags">
+          <span class="zona-tag za">Forró</span>
+          <span class="zona-tag za">Sertanejo</span>
+          <span class="zona-tag za">Funk</span>
+        </div>
+        <div class="zona-line zl"></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROGRAMAÇÃO -->
+<section id="programacao">
+  <div class="sec-header fade-in">
+    <div class="sec-label">// arquivo da cidade</div>
+    <h2 class="sec-title">PROGRAMAÇÃO</h2>
+  </div>
+
+  <div class="prog-tabs">
+    <button class="prog-tab active" onclick="setZona('todas',this)">TODAS AS ZONAS</button>
+    <button class="prog-tab" onclick="setZona('Centro',this)">CENTRO</button>
+    <button class="prog-tab" onclick="setZona('Zona Leste',this)">ZONA LESTE</button>
+    <button class="prog-tab" onclick="setZona('Zona Norte',this)">ZONA NORTE</button>
+    <button class="prog-tab" onclick="setZona('Zona Oeste',this)">ZONA OESTE</button>
+    <button class="prog-tab" onclick="setZona('Zona Sul',this)">ZONA SUL</button>
+  </div>
+
+  <div class="dia-row">
+    <button class="dia-btn active" onclick="setDia('todas',this)">AMBOS OS DIAS</button>
+    <button class="dia-btn" onclick="setDia('23 de maio',this)">23 MAIO</button>
+    <button class="dia-btn" onclick="setDia('24 de maio',this)">24 MAIO</button>
+  </div>
+
+  <div id="local-tabs" class="local-tabs"></div>
+
+  <div class="prog-count" id="prog-count"></div>
+  <div class="prog-grid" id="prog-grid"></div>
+</section>
+
+<!-- COUNTDOWN -->
+<section id="countdown">
+  <div class="cd-inner">
+    <div class="cd-label">// a virada começa em</div>
+    <div class="cd-row" id="cd-row"></div>
+  </div>
+</section>
+
+<!-- MAPA -->
+<section id="mapa">
+  <div class="sec-header fade-in">
+    <div class="sec-label">// território</div>
+    <h2 class="sec-title">MAPA CULTURAL</h2>
+  </div>
+  <div class="mapa-layout">
+    <div class="mapa-svg-wrap fade-in">
+      <svg viewBox="0 0 360 340" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block">
+        <defs>
+          <filter id="glow-f">
+            <feGaussianBlur stdDeviation="3" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <polygon points="180,22 310,65 330,170 288,285 180,315 72,285 30,170 50,65"
+          fill="rgba(29,57,25,0.04)" stroke="rgba(29,57,25,0.15)" stroke-width="1"/>
+        <line x1="0" y1="170" x2="360" y2="170" stroke="rgba(29,57,25,0.06)" stroke-width="0.5"/>
+        <line x1="180" y1="0" x2="180" y2="340" stroke="rgba(29,57,25,0.06)" stroke-width="0.5"/>
+        <polygon points="180,170 72,285 30,170 50,65 180,170"
+          fill="rgba(212,245,160,0.25)" stroke="rgba(29,57,25,0.25)" stroke-width="1"/>
+        <polygon points="180,170 310,285 288,285 180,315 72,285"
+          fill="rgba(222,96,76,0.15)" stroke="rgba(222,96,76,0.35)" stroke-width="1"/>
+        <rect x="148" y="130" width="64" height="80" rx="2"
+          fill="rgba(198,255,163,0.22)" stroke="rgba(29,57,25,0.4)" stroke-width="1.5"/>
+        <polygon points="180,170 310,65 330,170 310,285"
+          fill="rgba(240,168,138,0.2)" stroke="rgba(75,36,21,0.3)" stroke-width="1"/>
+        <polygon points="50,65 180,22 310,65 180,170"
+          fill="rgba(168,232,122,0.2)" stroke="rgba(29,57,25,0.3)" stroke-width="1"/>
+        <text x="74" y="136" fill="rgba(29,57,25,0.65)" font-family="'Bebas Neue',sans-serif" font-size="11" letter-spacing="2">ZONA SUL</text>
+        <text x="188" y="264" fill="rgba(222,96,76,0.85)" font-family="'Bebas Neue',sans-serif" font-size="11" letter-spacing="2">LESTE</text>
+        <text x="154" y="177" fill="rgba(29,57,25,0.9)" font-family="'Bebas Neue',sans-serif" font-size="10" letter-spacing="1">CENTRO</text>
+        <text x="252" y="128" fill="rgba(75,36,21,0.7)" font-family="'Bebas Neue',sans-serif" font-size="11" letter-spacing="2">OESTE</text>
+        <text x="118" y="66" fill="rgba(29,57,25,0.65)" font-family="'Bebas Neue',sans-serif" font-size="11" letter-spacing="2">NORTE</text>
+        <circle cx="180" cy="170" r="7" fill="rgba(29,57,25,0.9)" filter="url(#glow-f)"/>
+        <circle cx="86" cy="210" r="5" fill="rgba(29,57,25,0.7)" filter="url(#glow-f)"/>
+        <circle cx="252" cy="234" r="5" fill="rgba(222,96,76,0.8)" filter="url(#glow-f)"/>
+        <circle cx="272" cy="138" r="5" fill="rgba(75,36,21,0.7)" filter="url(#glow-f)"/>
+        <circle cx="138" cy="86" r="5" fill="rgba(29,57,25,0.6)" filter="url(#glow-f)"/>
+        <circle cx="158" cy="198" r="3" fill="rgba(222,96,76,0.5)"/>
+        <circle cx="200" cy="148" r="3" fill="rgba(29,57,25,0.4)"/>
+        <circle cx="108" cy="158" r="2.5" fill="rgba(29,57,25,0.35)"/>
+        <text x="18" y="330" fill="rgba(29,57,25,0.2)" font-family="'Space Mono',monospace" font-size="8" letter-spacing="2">SÃO PAULO — VIRADA CULTURAL 2025</text>
+      </svg>
+    </div>
+    <div class="fade-in">
+      <div class="sec-label" style="margin-bottom:10px">// 5 regiões — 315 atrações</div>
+      <p class="mapa-desc">De Capão Redondo ao Tremembé, de Itaquera à Lapa — SP vira palco de norte a sul, leste a oeste.</p>
+      <div class="zona-list">
+        <div class="zona-list-item" onclick="openModal('Centro')">
+          <div class="zli-dot" style="background:var(--verde-escuro)"></div>
+          <div class="zli-name">Centro</div>
+          <div class="zli-count"><strong>174</strong> eventos</div>
+        </div>
+        <div class="zona-list-item" onclick="openModal('Zona Leste')">
+          <div class="zli-dot" style="background:var(--coral)"></div>
+          <div class="zli-name">Zona Leste</div>
+          <div class="zli-count"><strong>47</strong> eventos</div>
+        </div>
+        <div class="zona-list-item" onclick="openModal('Zona Norte')">
+          <div class="zli-dot" style="background:#6aaa40"></div>
+          <div class="zli-name">Zona Norte</div>
+          <div class="zli-count"><strong>21</strong> eventos</div>
+        </div>
+        <div class="zona-list-item" onclick="openModal('Zona Oeste')">
+          <div class="zli-dot" style="background:var(--terra)"></div>
+          <div class="zli-name">Zona Oeste</div>
+          <div class="zli-count"><strong>10</strong> eventos</div>
+        </div>
+        <div class="zona-list-item" onclick="openModal('Zona Sul')">
+          <div class="zli-dot" style="background:#3a7a28"></div>
+          <div class="zli-name">Zona Sul</div>
+          <div class="zli-count"><strong>63</strong> eventos</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="footer">
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand">VIRADA<span>SP</span></div>
+      <div class="footer-tag">Cobertura alternativa — 2025</div>
+    </div>
+    <div class="footer-links">
+      <button class="footer-link" onclick="goTo('#zonas')">Zonas</button>
+      <button class="footer-link" onclick="goTo('#programacao')">Programação</button>
+      <button class="footer-link" onclick="goTo('#mapa')">Mapa</button>
+      <button class="footer-link" onclick="goTo('#manifesto')">Manifesto</button>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 VIRADA SP <span class="footer-dot">✦</span> Projeto cultural independente</span>
+    <span>Feito com caos organizado <span class="footer-dot">✦</span> SP</span>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div id="modal" onclick="handleModalClick(event)">
+  <div class="modal-inner" id="modal-inner"></div>
+</div>
+
+<script>
+const PROG_DATA = {"Centro": [{"local": "Centro Cultural Olido", "endereco": "Av. São João, 473 - Centro Histórico de São Paulo", "data": "23 de maio", "hora": "18h00", "atracao": "Mulheriu Clã"}, {"local": "Centro Cultural Olido", "endereco": "Av. São João, 473 - Centro Histórico de São Paulo", "data": "23 de maio", "hora": "18h00", "atracao": "“Aroeira” - Anelita Gallo"}, {"local": "Centro Cultural Olido", "endereco": "Av. São João, 473 - Centro Histórico de São Paulo", "data": "23 de maio", "hora": "20h30", "atracao": "Uma Viagem pela Índia através da Dança"}, {"local": "Centro Cultural Olido", "endereco": "Av. São João, 473 - Centro Histórico de São Paulo", "data": "23 de maio", "hora": "23h00", "atracao": "Bienal Internacional de Dança do Ceará apresenta Nosso Baile"}, {"local": "Centro Cultural Olido", "endereco": "Av. São João, 473 - Centro Histórico de São Paulo", "data": "24 de maio", "hora": "11h00", "atracao": "Ariah - 08 ao 80"}, {"local": "Centro Cultural Olido", "endereco": "Av. São João, 473 - Centro Histórico de São Paulo", "data": "24 de maio", "hora": "16h00", "atracao": "Jorge Garcia Companhia de Dança - Inflamável com o Oceano Inteiro para Nadar"}, {"local": "Centro Cultural Olido", "endereco": "Av. São João, 473 - Centro Histórico de São Paulo", "data": "24 de maio", "hora": "16h00", "atracao": "Orquestra Brasileira de Música Jamaicana"}, {"local": "Centro Cultural Olido", "endereco": "Av. São João, 473 - Centro Histórico de São Paulo", "data": "24 de maio", "hora": "21h00", "atracao": "Cia Ateliê do Gesto"}, {"local": "FORRÓ 24H - SÉ", "endereco": "Praça da Sé, 111 - Centro Histórico de São Paulo", "data": "23 de maio", "hora": "18h00", "atracao": "Trio da Lua"}, {"local": "FORRÓ 24H - SÉ", "endereco": "Praça da Sé, 111 - Centro Histórico de São Paulo", "data": "23 de maio", "hora": "19h00", "atracao": "Maha Brasil"}, {"local": "FORRÓ 24H - SÉ", "endereco": "Praça da Sé, 111 - Centro Histórico de São Paulo", "data": "23 de maio", "hora": "20h00", "atracao": "Tanaka do Pife"}, {"local": "FORRÓ 24H - SÉ", "endereco": "Praça da Sé, 111 - Centro Histórico de São Paulo", "data": "23 de maio", "hora": "21h30", "atracao": "Trio Sabiá"}, {"local": "FORRÓ 24H - SÉ", "endereco": "Praça da Sé, 111 - Centro Histórico de São Paulo", "data": "24 de maio", "hora": "00h00", "atracao": "Enok Virgulino"}, {"local": "FORRÓ 24H - SÉ", "endereco": "Praça da Sé, 111 - Centro Histórico de São Paulo", "data": "24 de maio", "hora": "02h30", "atracao": "Diana do Sertão"}, {"local": "FORRÓ 24H - SÉ", "endereco": "Praça da Sé, 111 - Centro Histórico de São Paulo", "data": "24 de maio", "hora": "03h30", "atracao": "Nicolas Krassik"}, {"local": "FORRÓ 24H - SÉ", "endereco": "Praça da Sé, 111 - Centro Histórico de São Paulo", "data": "24 de maio", "hora": "05h00", "atracao": "Coisa de Zé"}, {"local": "FORRÓ 24H - SÉ", "endereco": "Praça da Sé, 111 - Centro Histórico de São Paulo", "data": "24 de maio", "hora": "08h00", "atracao": "Tiziu do Araripe"}, {"local": "FORRÓ 24H - SÉ", "endereco": "Praça da Sé, 111 - Centro Histórico de São Paulo", "data": "24 de maio", "hora": "11h00", "atracao": "Diego Oliveira"}, {"local": "FORRÓ 24H - SÉ", "endereco": "Praça da Sé, 111 - Centro Histórico de São Paulo", "data": "24 de maio", "hora": "13h30", "atracao": "Nando do Acordeon"}, {"local": "FORRÓ 24H - SÉ", "endereco": "Praça da Sé, 111 - Centro Histórico de São Paulo", "data": "24 de maio", "hora": "14h30", "atracao": "Téo dos 8 Baixos"}, {"local": "FORRÓ 24H - SÉ", "endereco": "Praça da Sé, 111 - Centro Histórico de São Paulo", "data": "24 de maio", "hora": "16h00", "atracao": "Trio Macaíba"}, {"local": "Jazz 24h - Ramos de Azevedo", "endereco": "Praça Ramos de Azevedo, República", "data": "23 de maio", "hora": "18h00", "atracao": "Deejazz participação Izzy Gordon"}, {"local": "Jazz 24h - Ramos de Azevedo", "endereco": "Praça Ramos de Azevedo, República", "data": "23 de maio", "hora": "20h00", "atracao": "Sintia Piccin Quinteto"}, {"local": "Jazz 24h - Ramos de Azevedo", "endereco": "Praça Ramos de Azevedo, República", "data": "23 de maio", "hora": "22h00", "atracao": "Marcos Fischer Quinteto"}, {"local": "Jazz 24h - Ramos de Azevedo", "endereco": "Praça Ramos de Azevedo, República", "data": "24 de maio", "hora": "00h00", "atracao": "Joy Sales tributo a Erikah Badu"}, {"local": "Jazz 24h - Ramos de Azevedo", "endereco": "Praça Ramos de Azevedo, República", "data": "24 de maio", "hora": "02h00", "atracao": "Lucas Gomes Quinteto"}, {"local": "Jazz 24h - Ramos de Azevedo", "endereco": "Praça Ramos de Azevedo, República", "data": "24 de maio", "hora": "03h30", "atracao": "Barranco Trio"}, {"local": "Jazz 24h - Ramos de Azevedo", "endereco": "Praça Ramos de Azevedo, República", "data": "24 de maio", "hora": "05h00", "atracao": "Tarkus Trio"}, {"local": "Jazz 24h - Ramos de Azevedo", "endereco": "Praça Ramos de Azevedo, República", "data": "24 de maio", "hora": "09h00", "atracao": "Lilian Estela Quarteto"}, {"local": "Jazz 24h - Ramos de Azevedo", "endereco": "Praça Ramos de Azevedo, República", "data": "24 de maio", "hora": "11h00", "atracao": "Giu Nogueira Quarteto"}, {"local": "Jazz 24h - Ramos de Azevedo", "endereco": "Praça Ramos de Azevedo, República", "data": "24 de maio", "hora": "13h00", "atracao": "Lua Bernado Quinteto"}, {"local": "Jazz 24h - Ramos de Azevedo", "endereco": "Praça Ramos de Azevedo, República", "data": "24 de maio", "hora": "15h00", "atracao": "Gabriel Gaiardo Trio"}, {"local": "Jazz 24h - Ramos de Azevedo", "endereco": "Praça Ramos de Azevedo, República", "data": "24 de maio", "hora": "17h00", "atracao": "Bocato Quinteto"}, {"local": "Paissandu", "endereco": "Lg. do Paissandú, s/n - Centro Histórico de São Paulo", "data": "23 de maio", "hora": "18h00", "atracao": "Grupo Folclórico Paulista Caiapós de Piracaia"}, {"local": "Paissandu", "endereco": "Lg. do Paissandú, s/n - Centro Histórico de São Paulo", "data": "23 de maio", "hora": "19h00", "atracao": "Grupo Grito da Noite - Santana do Parnaíba"}, {"local": "Paissandu", "endereco": "Lg. do Paissandú, s/n - Centro Histórico de São Paulo", "data": "23 de maio", "hora": "20h00", "atracao": "Batuque de Umbigada Mestre Bom Princípio - Rafard"}, {"local": "Paissandu", "endereco": "Lg. do Paissandú, s/n - Centro Histórico de São Paulo", "data": "23 de maio", "hora": "21h00", "atracao": "Batuque de Umbigada Terreiro Mestre Herculano - Tietê"}, {"local": "Paissandu", "endereco": "Lg. do Paissandú, s/n - Centro Histórico de São Paulo", "data": "23 de maio", "hora": "21h30", "atracao": "Cortejo de Maracatus (Maracatu Baque CT, Maracatu de Baque Virado com a Cia Caracaxá, Maracatu Baque Livre)"}, {"local": "Paissandu", "endereco": "Lg. do Paissandú, s/n - Centro Histórico de São Paulo", "data": "23 de maio", "hora": "22h00", "atracao": "Jongo Turi Vimba - Salto de Pirapora"}, {"local": "Paissandu", "endereco": "Lg. do Paissandú, s/n - Centro Histórico de São Paulo", "data": "23 de maio", "hora": "23h00", "atracao": "Jongo Mistura da Raça de São José dos Campos"}, {"local": "Paissandu", "endereco": "Lg. do Paissandú, s/n - Centro Histórico de São Paulo", "data": "24 de maio", "hora": "00h00", "atracao": "Jongo Tamandaré de Guaratinguetá"}, {"local": "Paissandu", "endereco": "Lg. do Paissandú, s/n - Centro Histórico de São Paulo", "data": "24 de maio", "hora": "01h00", "atracao": "Jongo Filhos da Semente - Indaiatuba"}, {"local": "Paissandu", "endereco": "Lg. do Paissandú, s/n - Centro Histórico de São Paulo", "data": "24 de maio", "hora": "02h00", "atracao": "Jongo Embu das Artes"}, {"local": "Paissandu", "endereco": "Lg. do Paissandú, s/n - Centro Histórico de São Paulo", "data": "24 de maio", "hora": "03h00", "atracao": "Jongo de Piquete"}, {"local": "Paissandu", "endereco": "Lg. do Paissandú, s/n - Centro Histórico de São Paulo", "data": "24 de maio", "hora": "04h00", "atracao": "Jongo Nzungo"}, {"local": "Paissandu", "endereco": "Lg. do Paissandú, s/n - Centro Histórico de São Paulo", "data": "24 de maio", "hora": "05h00", "atracao": "Condongueiros do Campo Limpo"}, {"local": "Paissandu", "endereco": "Lg. do Paissandú, s/n - Centro Histórico de São Paulo", "data": "24 de maio", "hora": "07h00", "atracao": "Congada São Benedito de Cotia Celebra a negritude"}, {"local": "Paissandu", "endereco": "Lg. do Paissandú, s/n - Centro Histórico de São Paulo", "data": "24 de maio", "hora": "08h00", "atracao": "Congada do Parque São Bernardo - SBC"}, {"local": "Paissandu", "endereco": "Lg. do Paissandú, s/n - Centro Histórico de São Paulo", "data": "24 de maio", "hora": "09h00", "atracao": "Congada Dona Luiza de São Bento do Sapucaí"}, {"local": "Paissandu", "endereco": "Lg. do Paissandú, s/n - Centro Histórico de São Paulo", "data": "24 de maio", "hora": "10h00", "atracao": "Congada Azul de Atibaia"}, {"local": "Paissandu", "endereco": "Lg. do Paissandú, s/n - Centro Histórico de São Paulo", "data": "24 de maio", "hora": "11h00", "atracao": "Congada Marinheiros de Piracaia"}, {"local": "Paissandu", "endereco": "Lg. do Paissandú, s/n - Centro Histórico de São Paulo", "data": "24 de maio", "hora": "12h00", "atracao": "Congada Verde de Periquitos Piracaia"}, {"local": "Paissandu", "endereco": "Lg. do Paissandú, s/n - Centro Histórico de São Paulo", "data": "24 de maio", "hora": "13h00", "atracao": "Congada de São Benedito do Erê - Tremembé"}, {"local": "Paissandu", "endereco": "Lg. do Paissandú, s/n - Centro Histórico de São Paulo", "data": "24 de maio", "hora": "14h00", "atracao": "Congada Terno de Sainha Irmãos Paiva - Santo Antonio da Alegria"}, {"local": "Paissandu", "endereco": "Lg. do Paissandú, s/n - Centro Histórico de São Paulo", "data": "24 de maio", "hora": "15h00", "atracao": "Catupé Unidos de Santa Efigênia - Santo Antonio da Alegria"}, {"local": "Paissandu", "endereco": "Lg. do Paissandú, s/n - Centro Histórico de São Paulo", "data": "24 de maio", "hora": "16h00", "atracao": "Boneções Pereirões e Batuque Tião Monheca - Monteiro Lobato"}, {"local": "Paissandu", "endereco": "Lg. do Paissandú, s/n - Centro Histórico de São Paulo", "data": "24 de maio", "hora": "17h00", "atracao": "Boneções da Mantiqueira de Caçapava"}, {"local": "Palco Anhangabaú", "endereco": "Pq Anhangabaú, 350 - Centro Histórico de São Paulo", "data": "23 de maio", "hora": "17h00", "atracao": "João Carlos Martins"}, {"local": "Palco Anhangabaú", "endereco": "Pq Anhangabaú, 350 - Centro Histórico de São Paulo", "data": "23 de maio", "hora": "18h00", "atracao": "Mocidade Alegre"}, {"local": "Palco Anhangabaú", "endereco": "Pq Anhangabaú, 350 - Centro Histórico de São Paulo", "data": "23 de maio", "hora": "19h30", "atracao": "Péricles"}, {"local": "Palco Anhangabaú", "endereco": "Pq Anhangabaú, 350 - Centro Histórico de São Paulo", "data": "23 de maio", "hora": "22h00", "atracao": "Luisa Sonza"}, {"local": "Palco Anhangabaú", "endereco": "Pq Anhangabaú, 350 - Centro Histórico de São Paulo", "data": "24 de maio", "hora": "00h30", "atracao": "Manu Chao"}, {"local": "Palco Anhangabaú", "endereco": "Pq Anhangabaú, 350 - Centro Histórico de São Paulo", "data": "24 de maio", "hora": "03h00", "atracao": "Orchestre Polyritmo de Cotonou"}, {"local": "Palco Anhangabaú", "endereco": "Pq Anhangabaú, 350 - Centro Histórico de São Paulo", "data": "24 de maio", "hora": "05h30", "atracao": "Western Standard Time"}, {"local": "Palco Anhangabaú", "endereco": "Pq Anhangabaú, 350 - Centro Histórico de São Paulo", "data": "24 de maio", "hora": "09h00", "atracao": "Funmilayo Afrobeat Orquestra"}, {"local": "Palco Anhangabaú", "endereco": "Pq Anhangabaú, 350 - Centro Histórico de São Paulo", "data": "24 de maio", "hora": "14h00", "atracao": "Marina Sena"}, {"local": "Palco Anhangabaú", "endereco": "Pq Anhangabaú, 350 - Centro Histórico de São Paulo", "data": "24 de maio", "hora": "16h30", "atracao": "Seu Jorge"}, {"local": "Palco Anhangabaú", "endereco": "Pq Anhangabaú, 350 - Centro Histórico de São Paulo", "data": "24 de maio", "hora": "18h30", "atracao": "Alexandre Pires"}, {"local": "Palco Arouche", "endereco": "Largo do Arouche s/n - Centro", "data": "23 de maio", "hora": "19h00", "atracao": "Jadsa"}, {"local": "Palco Arouche", "endereco": "Largo do Arouche s/n - Centro", "data": "23 de maio", "hora": "21h00", "atracao": "Catto"}, {"local": "Palco Arouche", "endereco": "Largo do Arouche s/n - Centro", "data": "23 de maio", "hora": "23h00", "atracao": "Brisa Flow e DJ Lys Ventura"}, {"local": "Palco Arouche", "endereco": "Largo do Arouche s/n - Centro", "data": "24 de maio", "hora": "01h00", "atracao": "Ebony"}, {"local": "Palco Arouche", "endereco": "Largo do Arouche s/n - Centro", "data": "24 de maio", "hora": "03h00", "atracao": "Mc Luanna"}, {"local": "Palco Arouche", "endereco": "Largo do Arouche s/n - Centro", "data": "24 de maio", "hora": "05h00", "atracao": "Urias"}, {"local": "Palco Arouche", "endereco": "Largo do Arouche s/n - Centro", "data": "24 de maio", "hora": "10h00", "atracao": "Bruna Mendez"}, {"local": "Palco Arouche", "endereco": "Largo do Arouche s/n - Centro", "data": "24 de maio", "hora": "12h00", "atracao": "Núbia"}, {"local": "Palco Arouche", "endereco": "Largo do Arouche s/n - Centro", "data": "24 de maio", "hora": "14h00", "atracao": "Tulipa Ruiz"}, {"local": "Palco Arouche", "endereco": "Largo do Arouche s/n - Centro", "data": "24 de maio", "hora": "16h00", "atracao": "Ajulliacosta"}, {"local": "Palco Arouche", "endereco": "Largo do Arouche s/n - Centro", "data": "24 de maio", "hora": "18h00", "atracao": "Céu - 20 anos"}, {"local": "Palco São João", "endereco": "Av. São João, 1101 - República", "data": "23 de maio", "hora": "18h00", "atracao": "Sidney Magal"}, {"local": "Palco São João", "endereco": "Av. São João, 1101 - República", "data": "23 de maio", "hora": "21h00", "atracao": "Odair José"}, {"local": "Palco São João", "endereco": "Av. São João, 1101 - República", "data": "23 de maio", "hora": "23h30", "atracao": "Banda Fruto Sensual"}, {"local": "Palco São João", "endereco": "Av. São João, 1101 - República", "data": "24 de maio", "hora": "02h00", "atracao": "Gaby Amarantos"}, {"local": "Palco São João", "endereco": "Av. São João, 1101 - República", "data": "24 de maio", "hora": "04h30", "atracao": "Johnny Hooker"}, {"local": "Palco São João", "endereco": "Av. São João, 1101 - República", "data": "24 de maio", "hora": "11h00", "atracao": "Rom Santana"}, {"local": "Palco São João", "endereco": "Av. São João, 1101 - República", "data": "24 de maio", "hora": "13h00", "atracao": "Juliana Linhares"}, {"local": "Palco São João", "endereco": "Av. São João, 1101 - República", "data": "24 de maio", "hora": "15h00", "atracao": "Otto canta Reginaldo Rossi"}, {"local": "Palco São João", "endereco": "Av. São João, 1101 - República", "data": "24 de maio", "hora": "18h00", "atracao": "Joelma"}, {"local": "Piano na Praça", "endereco": "Praça Dom José Gaspar, Centro Histórico de São Paulo", "data": "23 de maio", "hora": "18h00", "atracao": "Yantó - Show Solo"}, {"local": "Piano na Praça", "endereco": "Praça Dom José Gaspar, Centro Histórico de São Paulo", "data": "23 de maio", "hora": "20h00", "atracao": "Beba Zanettini - Piano Solo"}, {"local": "Piano na Praça", "endereco": "Praça Dom José Gaspar, Centro Histórico de São Paulo", "data": "24 de maio", "hora": "02h00", "atracao": "EcoMusica e Tom Jobim Piano Solo"}, {"local": "Piano na Praça", "endereco": "Praça Dom José Gaspar, Centro Histórico de São Paulo", "data": "24 de maio", "hora": "04h00", "atracao": "Elias Jó - Piano na Praça"}, {"local": "Piano na Praça", "endereco": "Praça Dom José Gaspar, Centro Histórico de São Paulo", "data": "24 de maio", "hora": "06h00", "atracao": "Jane Duboc em \"de Lá Pra Cá\""}, {"local": "Piano na Praça", "endereco": "Praça Dom José Gaspar, Centro Histórico de São Paulo", "data": "24 de maio", "hora": "08h00", "atracao": "Klüber - Melindre"}, {"local": "Piano na Praça", "endereco": "Praça Dom José Gaspar, Centro Histórico de São Paulo", "data": "24 de maio", "hora": "10h00", "atracao": "Luana Mascari - Onde o Coração Está"}, {"local": "Pista 24 de maio", "endereco": "R. 24 de Maio, 185 - República", "data": "23 de maio", "hora": "18h00", "atracao": "Afrogroove"}, {"local": "Pista 24 de maio", "endereco": "R. 24 de Maio, 185 - República", "data": "24 de maio", "hora": "00h00", "atracao": "Fuego Dancehall"}, {"local": "Pista 24 de maio", "endereco": "R. 24 de Maio, 185 - República", "data": "24 de maio", "hora": "06h00", "atracao": "Rotação Brasil"}, {"local": "Pista 24 de maio", "endereco": "R. 24 de Maio, 185 - República", "data": "24 de maio", "hora": "12h00", "atracao": "Mathosa"}, {"local": "Pista Cine Arouche", "endereco": "Largo do Arouche, 438 - Centro", "data": "23 de maio", "hora": "18h00", "atracao": "Bogota"}, {"local": "Pista Cine Arouche", "endereco": "Largo do Arouche, 438 - Centro", "data": "24 de maio", "hora": "12h00", "atracao": "Coletiva Cesta de versões"}, {"local": "Pista Largo do Café", "endereco": "Largo do Café s/n, Centro", "data": "23 de maio", "hora": "18h00", "atracao": "Escola de Mistérios"}, {"local": "Pista Largo do Café", "endereco": "Largo do Café s/n, Centro", "data": "24 de maio", "hora": "00h00", "atracao": "Pista Quente"}, {"local": "Pista Largo do Café", "endereco": "Largo do Café s/n, Centro", "data": "24 de maio", "hora": "06h00", "atracao": "Mareh"}, {"local": "Pista Largo do Café", "endereco": "Largo do Café s/n, Centro", "data": "24 de maio", "hora": "12h00", "atracao": "Veraneio"}, {"local": "Pista da República", "endereco": "Praça da República, 23 - República", "data": "23 de maio", "hora": "18h00", "atracao": "Veneno Live"}, {"local": "Pista da República", "endereco": "Praça da República, 23 - República", "data": "24 de maio", "hora": "00h00", "atracao": "Nyege Nyege"}, {"local": "Pista da República", "endereco": "Praça da República, 23 - República", "data": "24 de maio", "hora": "03h00", "atracao": "Edna Martinez"}, {"local": "Pista da República", "endereco": "Praça da República, 23 - República", "data": "24 de maio", "hora": "04h30", "atracao": "Trepanado"}, {"local": "Pista da República", "endereco": "Praça da República, 23 - República", "data": "24 de maio", "hora": "12h00", "atracao": "Gop Tun"}, {"local": "Pista da República II", "endereco": "Praça da República, 490 - Centro Histórico de São Paulo", "data": "23 de maio", "hora": "18h00", "atracao": "Deekapz apresenta 0800"}, {"local": "Pista da República II", "endereco": "Praça da República, 490 - Centro Histórico de São Paulo", "data": "24 de maio", "hora": "00h00", "atracao": "Showmentaum"}, {"local": "Pista da República II", "endereco": "Praça da República, 490 - Centro Histórico de São Paulo", "data": "24 de maio", "hora": "06h00", "atracao": "Heels of Love"}, {"local": "Pista da República II", "endereco": "Praça da República, 490 - Centro Histórico de São Paulo", "data": "24 de maio", "hora": "12h00", "atracao": "Sistema Criolina"}, {"local": "Quitanda Centro", "endereco": "Centro - São Paulo, SP", "data": "23 de maio", "hora": "19h00", "atracao": "Quinteto Mangabera - Choro em Festa"}, {"local": "Quitanda Centro", "endereco": "Centro - São Paulo, SP", "data": "23 de maio", "hora": "21h00", "atracao": "Choronas 30 anos"}, {"local": "Quitanda Centro", "endereco": "Centro - São Paulo, SP", "data": "24 de maio", "hora": "01h00", "atracao": "Nos Combates da Vida - Nilze Carvalho"}, {"local": "Quitanda Centro", "endereco": "Centro - São Paulo, SP", "data": "24 de maio", "hora": "03h00", "atracao": "Choro no Eixo com Márcio Marinho e Convidados"}, {"local": "Quitanda Centro", "endereco": "Centro - São Paulo, SP", "data": "24 de maio", "hora": "09h00", "atracao": "Silvia Goes Chorando à Vontade"}, {"local": "Quitanda Centro", "endereco": "Centro - São Paulo, SP", "data": "24 de maio", "hora": "11h00", "atracao": "Regional Uirapuru"}, {"local": "República", "endereco": "Praça da República, São Paulo - SP", "data": "23 de maio", "hora": "18h00", "atracao": "Coisas Supremas - Allan Abbadia"}, {"local": "República", "endereco": "Praça da República, São Paulo - SP", "data": "23 de maio", "hora": "20h30", "atracao": "Jazz Sabbath (UK)"}, {"local": "República", "endereco": "Praça da República, São Paulo - SP", "data": "23 de maio", "hora": "23h00", "atracao": "El Léon Pardo"}, {"local": "República", "endereco": "Praça da República, São Paulo - SP", "data": "24 de maio", "hora": "05h30", "atracao": "Coletivo Superjazz convida Bocato e Reginaldo 16"}, {"local": "República", "endereco": "Praça da República, São Paulo - SP", "data": "24 de maio", "hora": "14h00", "atracao": "The Mississippi Divas (EUA)"}, {"local": "República", "endereco": "Praça da República, São Paulo - SP", "data": "24 de maio", "hora": "16h00", "atracao": "Blues Etílicos"}, {"local": "República", "endereco": "Praça da República, São Paulo - SP", "data": "24 de maio", "hora": "18h00", "atracao": "Banda Ira!"}, {"local": "República - Coreto", "endereco": "Viaduto Santa Ifigênia - Santa Ifigênia", "data": "23 de maio", "hora": "18h00", "atracao": "Comunidade Fazendinha com Elizete Rosa"}, {"local": "República - Coreto", "endereco": "Viaduto Santa Ifigênia - Santa Ifigênia", "data": "23 de maio", "hora": "19h30", "atracao": "Comunidade Cidade Tiradentes com Marcelo Henrique"}, {"local": "República - Coreto", "endereco": "Viaduto Santa Ifigênia - Santa Ifigênia", "data": "23 de maio", "hora": "21h00", "atracao": "Comunidade Pagode da Madrinha com Graça Braga"}, {"local": "República - Coreto", "endereco": "Viaduto Santa Ifigênia - Santa Ifigênia", "data": "23 de maio", "hora": "22h30", "atracao": "Samba no Gogó e Paula Izis"}, {"local": "República - Coreto", "endereco": "Viaduto Santa Ifigênia - Santa Ifigênia", "data": "23 de maio", "hora": "23h00", "atracao": "Thobias da Vai-Vai"}, {"local": "República - Coreto", "endereco": "Praça da República, São Paulo - SP", "data": "24 de maio", "hora": "00h00", "atracao": "Cortejo da Fanfarra Xamego"}, {"local": "República - Coreto", "endereco": "Praça da República, São Paulo - SP", "data": "24 de maio", "hora": "00h00", "atracao": "Cortejo das Manas"}, {"local": "República - Coreto", "endereco": "Viaduto Santa Ifigênia - Santa Ifigênia", "data": "24 de maio", "hora": "00h00", "atracao": "Comunidade Samba Maria Cursi com Luizinho SP"}, {"local": "República - Coreto", "endereco": "Viaduto Santa Ifigênia - Santa Ifigênia", "data": "24 de maio", "hora": "01h40", "atracao": "Grupo Bom Gosto"}, {"local": "República - Coreto", "endereco": "Viaduto Santa Ifigênia - Santa Ifigênia", "data": "24 de maio", "hora": "03h10", "atracao": "Comunidade Jardim das Flores com Tatty Nascimento"}, {"local": "República - Coreto", "endereco": "Viaduto Santa Ifigênia - Santa Ifigênia", "data": "24 de maio", "hora": "04h10", "atracao": "Dj Doc - 50 anos de Zimbabwe"}, {"local": "República - Coreto", "endereco": "Viaduto Santa Ifigênia - Santa Ifigênia", "data": "24 de maio", "hora": "05h10", "atracao": "Thiago Dugueto"}, {"local": "República - Coreto", "endereco": "Viaduto Santa Ifigênia - Santa Ifigênia", "data": "24 de maio", "hora": "10h00", "atracao": "Dj Pica Pau - 50 anos de Zimbabwe"}, {"local": "República - Coreto", "endereco": "Viaduto Santa Ifigênia - Santa Ifigênia", "data": "24 de maio", "hora": "12h00", "atracao": "Samba do Tempo do Onça convida Preta Arcanjo"}, {"local": "República - Coreto", "endereco": "Viaduto Santa Ifigênia - Santa Ifigênia", "data": "24 de maio", "hora": "13h00", "atracao": "Comunidade Samba da Ribalta com Kristal"}, {"local": "República - Coreto", "endereco": "Viaduto Santa Ifigênia - Santa Ifigênia", "data": "24 de maio", "hora": "14h00", "atracao": "Comunidade Samba da Praça Grajaú com Fabiana Bombom"}, {"local": "República - Coreto", "endereco": "Viaduto Santa Ifigênia - Santa Ifigênia", "data": "24 de maio", "hora": "15h30", "atracao": "Comunidade Berço do Samba de São Mateus e Fabiana Cozza"}, {"local": "República - Coreto", "endereco": "Viaduto Santa Ifigênia - Santa Ifigênia", "data": "24 de maio", "hora": "17h00", "atracao": "Samba da Vela, Biro do Cavaco e Jônatas Petróleo"}, {"local": "Revelando na Sé", "endereco": "Praça Clóvis Beviláqua - Sé", "data": "23 de maio", "hora": "18h00", "atracao": "Homenagem a João do Vale – Jota.Pê, Mariana Aydar, Fitti, Fauzi e Tião Carvalho"}, {"local": "Revelando na Sé", "endereco": "Praça Clóvis Beviláqua - Sé", "data": "23 de maio", "hora": "21h00", "atracao": "Doroty Marques"}, {"local": "Revelando na Sé", "endereco": "Praça Clóvis Beviláqua - Sé", "data": "23 de maio", "hora": "23h00", "atracao": "Tarancón"}, {"local": "Revelando na Sé", "endereco": "Praça Clóvis Beviláqua - Sé", "data": "24 de maio", "hora": "01h00", "atracao": "Zé Geraldo"}, {"local": "Revelando na Sé", "endereco": "Praça Clóvis Beviláqua - Sé", "data": "24 de maio", "hora": "03h00", "atracao": "Cordel do Fogo Encantado"}, {"local": "Revelando na Sé", "endereco": "Praça Clóvis Beviláqua - Sé", "data": "24 de maio", "hora": "05h00", "atracao": "Mariana Aydar"}, {"local": "Revelando na Sé", "endereco": "Praça Clóvis Beviláqua - Sé", "data": "24 de maio", "hora": "12h00", "atracao": "Semblanzas del Rio Guapi"}, {"local": "Revelando na Sé", "endereco": "Praça Clóvis Beviláqua - Sé", "data": "24 de maio", "hora": "14h00", "atracao": "Mario Lucio"}, {"local": "Revelando na Sé", "endereco": "Praça Clóvis Beviláqua - Sé", "data": "24 de maio", "hora": "16h00", "atracao": "Edil Pacheco"}, {"local": "Theatro Municipal", "endereco": "Praça Ramos de Azevedo, s/n - República", "data": "23 de maio", "hora": "18h00", "atracao": "Eduardo Araújo e Anjo Gabriel - Sou Filho Deste Chão 1976"}, {"local": "Theatro Municipal", "endereco": "Praça Ramos de Azevedo, s/n - República", "data": "23 de maio", "hora": "21h00", "atracao": "Evinha - Cartão Postal 1971"}, {"local": "Theatro Municipal", "endereco": "Praça Ramos de Azevedo, s/n - República", "data": "24 de maio", "hora": "00h00", "atracao": "Claudya - Deixa eu Dizer 1973"}, {"local": "Theatro Municipal", "endereco": "Praça Ramos de Azevedo, s/n - República", "data": "24 de maio", "hora": "03h00", "atracao": "Fausto Fawcett e os Robôs Efêmeros 1987"}, {"local": "Theatro Municipal", "endereco": "Praça Ramos de Azevedo, s/n - República", "data": "24 de maio", "hora": "06h00", "atracao": "Mundo Livre S/A - Samba Esquema Noise 1994"}, {"local": "Theatro Municipal", "endereco": "Praça Ramos de Azevedo, s/n - República", "data": "24 de maio", "hora": "09h00", "atracao": "As Mercenárias - Cadê as Armas 1986"}, {"local": "Theatro Municipal", "endereco": "Praça Ramos de Azevedo, s/n - República", "data": "24 de maio", "hora": "12h00", "atracao": "Di Melo - Di Melo 1975"}, {"local": "Theatro Municipal", "endereco": "Praça Ramos de Azevedo, s/n - República", "data": "24 de maio", "hora": "18h00", "atracao": "Baile do Simonal - México 70"}, {"local": "Xavier de Toledo - Discoteca Móvel Oneyda Alvarenga", "endereco": "R. Cel. Xavier de Toledo, 161 a 280 - Consolação", "data": "23 de maio", "hora": "18h00", "atracao": "Dj Douglas na Kombi do DJ"}, {"local": "Xavier de Toledo - Discoteca Móvel Oneyda Alvarenga", "endereco": "R. Cel. Xavier de Toledo, 161 a 280 - Consolação", "data": "23 de maio", "hora": "20h00", "atracao": "Dj Marina na Kombi do DJ"}, {"local": "Xavier de Toledo - Discoteca Móvel Oneyda Alvarenga", "endereco": "R. Cel. Xavier de Toledo, 161 a 280 - Consolação", "data": "23 de maio", "hora": "22h00", "atracao": "Dj Rato na Kombi do DJ"}, {"local": "Xavier de Toledo - Discoteca Móvel Oneyda Alvarenga", "endereco": "R. Cel. Xavier de Toledo, 161 a 280 - Consolação", "data": "24 de maio", "hora": "00h00", "atracao": "Dj Grand Master Ney na Kombi do DJ"}, {"local": "Xavier de Toledo - Discoteca Móvel Oneyda Alvarenga", "endereco": "R. Cel. Xavier de Toledo, 161 a 280 - Consolação", "data": "24 de maio", "hora": "02h00", "atracao": "Dj Vini na Kombi do DJ"}, {"local": "Xavier de Toledo - Discoteca Móvel Oneyda Alvarenga", "endereco": "R. Cel. Xavier de Toledo, 161 a 280 - Consolação", "data": "24 de maio", "hora": "04h00", "atracao": "Dj Tanio na Kombi do DJ"}, {"local": "Xavier de Toledo - Discoteca Móvel Oneyda Alvarenga", "endereco": "R. Cel. Xavier de Toledo, 161 a 280 - Consolação", "data": "24 de maio", "hora": "06h00", "atracao": "Dj Paulinho na Kombi do DJ"}, {"local": "Xavier de Toledo - Discoteca Móvel Oneyda Alvarenga", "endereco": "R. Cel. Xavier de Toledo, 161 a 280 - Consolação", "data": "24 de maio", "hora": "08h00", "atracao": "Dj Gudera na Kombi do DJ"}, {"local": "Xavier de Toledo - Discoteca Móvel Oneyda Alvarenga", "endereco": "R. Cel. Xavier de Toledo, 161 a 280 - Consolação", "data": "24 de maio", "hora": "10h00", "atracao": "Dj Guizera na Kombi do DJ"}, {"local": "Xavier de Toledo - Discoteca Móvel Oneyda Alvarenga", "endereco": "R. Cel. Xavier de Toledo, 161 a 280 - Consolação", "data": "24 de maio", "hora": "12h00", "atracao": "Dj Rata na Kombi do DJ"}, {"local": "Xavier de Toledo - Discoteca Móvel Oneyda Alvarenga", "endereco": "R. Cel. Xavier de Toledo, 161 a 280 - Consolação", "data": "24 de maio", "hora": "14h00", "atracao": "Dj Magoo na Kombi do DJ"}, {"local": "Xavier de Toledo - Discoteca Móvel Oneyda Alvarenga", "endereco": "R. Cel. Xavier de Toledo, 161 a 280 - Consolação", "data": "24 de maio", "hora": "16h00", "atracao": "Dj Márcio na Kombi do DJ"}], "Zona Leste": [{"local": "Palco Belém", "endereco": "Largo São José do Belém, 108 - Belenzinho", "data": "24 de maio", "hora": "09h40", "atracao": "Coral AD Belém"}, {"local": "Palco Belém", "endereco": "Largo São José do Belém, 108 - Belenzinho", "data": "24 de maio", "hora": "12h30", "atracao": "Marcados"}, {"local": "Palco Belém", "endereco": "Largo São José do Belém, 108 - Belenzinho", "data": "24 de maio", "hora": "14h00", "atracao": "Cassiane"}, {"local": "Palco Belém", "endereco": "Largo São José do Belém, 108 - Belenzinho", "data": "24 de maio", "hora": "15h20", "atracao": "Eyshila"}, {"local": "Palco Belém", "endereco": "Largo São José do Belém, 108 - Belenzinho", "data": "24 de maio", "hora": "16h40", "atracao": "Sarah Farias"}, {"local": "Palco Belém", "endereco": "Largo São José do Belém, 108 - Belenzinho", "data": "24 de maio", "hora": "17h50", "atracao": "Ton Carfi"}, {"local": "Palco Cidade Tiradentes", "endereco": "Rua Inácio Monteiro, 6900 - Conjunto Habitacional Sítio Conceição", "data": "23 de maio", "hora": "17h00", "atracao": "Cris Estilo Negona"}, {"local": "Palco Cidade Tiradentes", "endereco": "Rua Inácio Monteiro, 6900 - Conjunto Habitacional Sítio Conceição", "data": "23 de maio", "hora": "18h00", "atracao": "DJ WJay"}, {"local": "Palco Cidade Tiradentes", "endereco": "Rua Inácio Monteiro, 6900 - Conjunto Habitacional Sítio Conceição", "data": "23 de maio", "hora": "21h30", "atracao": "Yunk Vino"}, {"local": "Palco Cidade Tiradentes", "endereco": "Rua Inácio Monteiro, 6900 - Conjunto Habitacional Sítio Conceição", "data": "24 de maio", "hora": "00h00", "atracao": "DJ WJay"}, {"local": "Palco Cidade Tiradentes", "endereco": "Rua Inácio Monteiro, 6900 - Conjunto Habitacional Sítio Conceição", "data": "24 de maio", "hora": "10h00", "atracao": "Nego Max"}, {"local": "Palco Cidade Tiradentes", "endereco": "Rua Inácio Monteiro, 6900 - Conjunto Habitacional Sítio Conceição", "data": "24 de maio", "hora": "12h00", "atracao": "Neto Trindade"}, {"local": "Palco Cidade Tiradentes", "endereco": "Rua Inácio Monteiro, 6900 - Conjunto Habitacional Sítio Conceição", "data": "24 de maio", "hora": "14h30", "atracao": "Junior Marques"}, {"local": "Palco Cidade Tiradentes", "endereco": "Rua Inácio Monteiro, 6900 - Conjunto Habitacional Sítio Conceição", "data": "24 de maio", "hora": "16h30", "atracao": "Sambô"}, {"local": "Palco Guaianases", "endereco": "Av. Ribeirão Itaquera, 67 - Vila Princesa Isabel", "data": "23 de maio", "hora": "17h00", "atracao": "Poder Bélico da Favela"}, {"local": "Palco Guaianases", "endereco": "Av. Ribeirão Itaquera, 67 - Vila Princesa Isabel", "data": "23 de maio", "hora": "18h00", "atracao": "Dj Rogerião"}, {"local": "Palco Guaianases", "endereco": "Av. Ribeirão Itaquera, 67 - Vila Princesa Isabel", "data": "23 de maio", "hora": "19h30", "atracao": "Vitor Kley"}, {"local": "Palco Guaianases", "endereco": "Av. Ribeirão Itaquera, 67 - Vila Princesa Isabel", "data": "24 de maio", "hora": "00h00", "atracao": "Dj Rogerião"}, {"local": "Palco Guaianases", "endereco": "Av. Ribeirão Itaquera, 67 - Vila Princesa Isabel", "data": "24 de maio", "hora": "10h00", "atracao": "Quelynah"}, {"local": "Palco Guaianases", "endereco": "Av. Ribeirão Itaquera, 67 - Vila Princesa Isabel", "data": "24 de maio", "hora": "12h00", "atracao": "Doce Encontro"}, {"local": "Palco Guaianases", "endereco": "Av. Ribeirão Itaquera, 67 - Vila Princesa Isabel", "data": "24 de maio", "hora": "14h30", "atracao": "Sofia Brasil"}, {"local": "Palco Guaianases", "endereco": "Av. Ribeirão Itaquera, 67 - Vila Princesa Isabel", "data": "24 de maio", "hora": "16h30", "atracao": "Michel Teló"}, {"local": "Palco Sapopemba", "endereco": "Av. Arquiteto Vilanova Artigas, 3547 - Conj. Hab. Teotônio", "data": "23 de maio", "hora": "17h00", "atracao": "Barra da Saia"}, {"local": "Palco Sapopemba", "endereco": "Av. Arquiteto Vilanova Artigas, 3547 - Conj. Hab. Teotônio", "data": "23 de maio", "hora": "18h00", "atracao": "DJ Cranmary"}, {"local": "Palco Sapopemba", "endereco": "Av. Arquiteto Vilanova Artigas, 3547 - Conj. Hab. Teotônio", "data": "23 de maio", "hora": "19h30", "atracao": "MV Bill"}, {"local": "Palco Sapopemba", "endereco": "Av. Arquiteto Vilanova Artigas, 3547 - Conj. Hab. Teotônio", "data": "23 de maio", "hora": "21h30", "atracao": "Dilsinho"}, {"local": "Palco Sapopemba", "endereco": "Av. Arquiteto Vilanova Artigas, 3547 - Conj. Hab. Teotônio", "data": "24 de maio", "hora": "00h00", "atracao": "DJ Cranmary"}, {"local": "Palco Sapopemba", "endereco": "Av. Arquiteto Vilanova Artigas, 3547 - Conj. Hab. Teotônio", "data": "24 de maio", "hora": "10h00", "atracao": "Edu Letti"}, {"local": "Palco Sapopemba", "endereco": "Av. Arquiteto Vilanova Artigas, 3547 - Conj. Hab. Teotônio", "data": "24 de maio", "hora": "12h00", "atracao": "Mato Seco"}, {"local": "Palco Sapopemba", "endereco": "Av. Arquiteto Vilanova Artigas, 3547 - Conj. Hab. Teotônio", "data": "24 de maio", "hora": "14h30", "atracao": "Onze:20"}, {"local": "Palco Sapopemba", "endereco": "Av. Arquiteto Vilanova Artigas, 3547 - Conj. Hab. Teotônio", "data": "24 de maio", "hora": "16h30", "atracao": "Marcelo Falcão"}, {"local": "Palco São Miguel Paulista", "endereco": "Av. Dep. Dr. José A. Pinotti, 80 - Cidade Nova São Miguel", "data": "23 de maio", "hora": "16h00", "atracao": "Expressão Regueira"}, {"local": "Palco São Miguel Paulista", "endereco": "Av. Dep. Dr. José A. Pinotti, 80 - Cidade Nova São Miguel", "data": "23 de maio", "hora": "17h00", "atracao": "Quinta Rasta"}, {"local": "Palco São Miguel Paulista", "endereco": "Av. Dep. Dr. José A. Pinotti, 80 - Cidade Nova São Miguel", "data": "23 de maio", "hora": "18h00", "atracao": "DJ Amanda Lig"}, {"local": "Palco São Miguel Paulista", "endereco": "Av. Dep. Dr. José A. Pinotti, 80 - Cidade Nova São Miguel", "data": "23 de maio", "hora": "19h30", "atracao": "Western Standard Time Ska Orchestra"}, {"local": "Palco São Miguel Paulista", "endereco": "Av. Dep. Dr. José A. Pinotti, 80 - Cidade Nova São Miguel", "data": "23 de maio", "hora": "21h30", "atracao": "Djavu"}, {"local": "Palco São Miguel Paulista", "endereco": "Av. Dep. Dr. José A. Pinotti, 80 - Cidade Nova São Miguel", "data": "24 de maio", "hora": "00h00", "atracao": "DJ Amanda Lig"}, {"local": "Palco São Miguel Paulista", "endereco": "Av. Dep. Dr. José A. Pinotti, 80 - Cidade Nova São Miguel", "data": "24 de maio", "hora": "10h00", "atracao": "Arthur Freestyle"}, {"local": "Palco São Miguel Paulista", "endereco": "Av. Dep. Dr. José A. Pinotti, 80 - Cidade Nova São Miguel", "data": "24 de maio", "hora": "12h00", "atracao": "Léo Maia"}, {"local": "Palco São Miguel Paulista", "endereco": "Av. Dep. Dr. José A. Pinotti, 80 - Cidade Nova São Miguel", "data": "24 de maio", "hora": "14h30", "atracao": "Latino"}, {"local": "Palco São Miguel Paulista", "endereco": "Av. Dep. Dr. José A. Pinotti, 80 - Cidade Nova São Miguel", "data": "24 de maio", "hora": "16h30", "atracao": "Luisa Sonza"}, {"local": "Parque do Carmo - Itaquera", "endereco": "Av. Afonso de Sampaio e Sousa, 951 - Itaquera", "data": "23 de maio", "hora": "18h00", "atracao": "Dj Carol Selecta"}, {"local": "Parque do Carmo - Itaquera", "endereco": "Av. Afonso de Sampaio e Sousa, 951 - Itaquera", "data": "24 de maio", "hora": "00h00", "atracao": "Dj Carol Selecta"}, {"local": "Parque do Carmo - Itaquera", "endereco": "Av. Afonso de Sampaio e Sousa, 951 - Itaquera", "data": "24 de maio", "hora": "10h00", "atracao": "Filafro"}, {"local": "Parque do Carmo - Itaquera", "endereco": "Av. Afonso de Sampaio e Sousa, 951 - Itaquera", "data": "24 de maio", "hora": "12h00", "atracao": "Pagode da 27"}, {"local": "Parque do Carmo - Itaquera", "endereco": "Av. Afonso de Sampaio e Sousa, 951 - Itaquera", "data": "24 de maio", "hora": "14h30", "atracao": "Samba Lado Leste"}, {"local": "Parque do Carmo - Itaquera", "endereco": "Av. Afonso de Sampaio e Sousa, 951 - Itaquera", "data": "24 de maio", "hora": "16h30", "atracao": "Thiaguinho"}], "Zona Norte": [{"local": "Palco Freguesia do Ó / Brasilândia", "endereco": "Av. Miguel Conejo, 1718 - Vila Albertina", "data": "23 de maio", "hora": "16h00", "atracao": "Morro da Casa Verde"}, {"local": "Palco Freguesia do Ó / Brasilândia", "endereco": "Av. Miguel Conejo, 1718 - Vila Albertina", "data": "23 de maio", "hora": "17h00", "atracao": "Banda 51"}, {"local": "Palco Freguesia do Ó / Brasilândia", "endereco": "Av. Miguel Conejo, 1718 - Vila Albertina", "data": "23 de maio", "hora": "18h00", "atracao": "DJ Seed Selector"}, {"local": "Palco Freguesia do Ó / Brasilândia", "endereco": "Av. Miguel Conejo, 1718 - Vila Albertina", "data": "23 de maio", "hora": "19h30", "atracao": "Léo e Jr"}, {"local": "Palco Freguesia do Ó / Brasilândia", "endereco": "Av. Miguel Conejo, 1718 - Vila Albertina", "data": "23 de maio", "hora": "21h30", "atracao": "Titãs"}, {"local": "Palco Freguesia do Ó / Brasilândia", "endereco": "Av. Miguel Conejo, 1718 - Vila Albertina", "data": "24 de maio", "hora": "00h00", "atracao": "DJ Seed Selector"}, {"local": "Palco Freguesia do Ó / Brasilândia", "endereco": "Av. Miguel Conejo, 1718 - Vila Albertina", "data": "24 de maio", "hora": "09h00", "atracao": "Coral Degraus e convidado"}, {"local": "Palco Freguesia do Ó / Brasilândia", "endereco": "Av. Miguel Conejo, 1718 - Vila Albertina", "data": "24 de maio", "hora": "10h30", "atracao": "Polenta Rock Show"}, {"local": "Palco Freguesia do Ó / Brasilândia", "endereco": "Av. Miguel Conejo, 1718 - Vila Albertina", "data": "24 de maio", "hora": "12h00", "atracao": "Arlindinho"}, {"local": "Palco Freguesia do Ó / Brasilândia", "endereco": "Av. Miguel Conejo, 1718 - Vila Albertina", "data": "24 de maio", "hora": "14h30", "atracao": "Demônios da Garoa"}, {"local": "Palco Freguesia do Ó / Brasilândia", "endereco": "Av. Miguel Conejo, 1718 - Vila Albertina", "data": "24 de maio", "hora": "16h30", "atracao": "Sidney Magal"}, {"local": "Palco Parada Inglesa", "endereco": "Av. Luiz Dumont Villares, 1556 - Jardim São Paulo", "data": "23 de maio", "hora": "16h00", "atracao": "Acadêmicos do Tucuruvi"}, {"local": "Palco Parada Inglesa", "endereco": "Av. Luiz Dumont Villares, 1556 - Jardim São Paulo", "data": "23 de maio", "hora": "17h00", "atracao": "Ana Cañas"}, {"local": "Palco Parada Inglesa", "endereco": "Av. Luiz Dumont Villares, 1556 - Jardim São Paulo", "data": "23 de maio", "hora": "18h00", "atracao": "DJ Seed Selector"}, {"local": "Palco Parada Inglesa", "endereco": "Av. Luiz Dumont Villares, 1556 - Jardim São Paulo", "data": "23 de maio", "hora": "19h30", "atracao": "Bicho de Pé"}, {"local": "Palco Parada Inglesa", "endereco": "Av. Luiz Dumont Villares, 1556 - Jardim São Paulo", "data": "23 de maio", "hora": "21h30", "atracao": "Wanessa"}, {"local": "Palco Parada Inglesa", "endereco": "Av. Luiz Dumont Villares, 1556 - Jardim São Paulo", "data": "24 de maio", "hora": "00h00", "atracao": "DJ Seed Selector"}, {"local": "Palco Parada Inglesa", "endereco": "Av. Luiz Dumont Villares, 1556 - Jardim São Paulo", "data": "24 de maio", "hora": "10h00", "atracao": "Davi Cartaxo"}, {"local": "Palco Parada Inglesa", "endereco": "Av. Luiz Dumont Villares, 1556 - Jardim São Paulo", "data": "24 de maio", "hora": "12h00", "atracao": "Simoninha"}, {"local": "Palco Parada Inglesa", "endereco": "Av. Luiz Dumont Villares, 1556 - Jardim São Paulo", "data": "24 de maio", "hora": "14h30", "atracao": "BenzaDeus"}, {"local": "Palco Parada Inglesa", "endereco": "Av. Luiz Dumont Villares, 1556 - Jardim São Paulo", "data": "24 de maio", "hora": "16h30", "atracao": "Mumuzinho"}], "Zona Oeste": [{"local": "Palco Butantã", "endereco": "Av. Pirajussara, 3866 - Instituto de Previdência", "data": "23 de maio", "hora": "17h00", "atracao": "Black Pantera"}, {"local": "Palco Butantã", "endereco": "Av. Pirajussara, 3866 - Instituto de Previdência", "data": "23 de maio", "hora": "18h40", "atracao": "Matanza Ritual"}, {"local": "Palco Butantã", "endereco": "Av. Pirajussara, 3866 - Instituto de Previdência", "data": "23 de maio", "hora": "20h20", "atracao": "Edu Falaschi"}, {"local": "Palco Butantã", "endereco": "Av. Pirajussara, 3866 - Instituto de Previdência", "data": "23 de maio", "hora": "23h00", "atracao": "DJ Foca"}, {"local": "Palco Butantã", "endereco": "Av. Pirajussara, 3866 - Instituto de Previdência", "data": "24 de maio", "hora": "10h00", "atracao": "Hurricanes"}, {"local": "Palco Butantã", "endereco": "Av. Pirajussara, 3866 - Instituto de Previdência", "data": "24 de maio", "hora": "11h00", "atracao": "Eskrota"}, {"local": "Palco Butantã", "endereco": "Av. Pirajussara, 3866 - Instituto de Previdência", "data": "24 de maio", "hora": "13h40", "atracao": "CPM 22"}, {"local": "Palco Butantã", "endereco": "Av. Pirajussara, 3866 - Instituto de Previdência", "data": "24 de maio", "hora": "15h20", "atracao": "Raimundos"}, {"local": "Palco Butantã", "endereco": "Av. Pirajussara, 3866 - Instituto de Previdência", "data": "24 de maio", "hora": "17h00", "atracao": "Biquini Cavadão"}, {"local": "Palco Butantã", "endereco": "Av. Pirajussara, 3866 - Instituto de Previdência", "data": "24 de maio", "hora": "18h00", "atracao": "DJ Foca"}], "Zona Sul": [{"local": "Palco 7 Campos - Cidade Ademar", "endereco": "R. do Campo, 118 - Cidade Júlia", "data": "23 de maio", "hora": "17h00", "atracao": "Trio Amizade Forró e Cangaço"}, {"local": "Palco 7 Campos - Cidade Ademar", "endereco": "R. do Campo, 118 - Cidade Júlia", "data": "23 de maio", "hora": "18h00", "atracao": "DJ Izac Soares"}, {"local": "Palco 7 Campos - Cidade Ademar", "endereco": "R. do Campo, 118 - Cidade Júlia", "data": "23 de maio", "hora": "19h30", "atracao": "Ju Marques"}, {"local": "Palco 7 Campos - Cidade Ademar", "endereco": "R. do Campo, 118 - Cidade Júlia", "data": "23 de maio", "hora": "21h30", "atracao": "Michele Andrade"}, {"local": "Palco 7 Campos - Cidade Ademar", "endereco": "R. do Campo, 118 - Cidade Júlia", "data": "24 de maio", "hora": "00h00", "atracao": "DJ Izac Soares"}, {"local": "Palco 7 Campos - Cidade Ademar", "endereco": "R. do Campo, 118 - Cidade Júlia", "data": "24 de maio", "hora": "10h00", "atracao": "Jean Carlo e Banda"}, {"local": "Palco 7 Campos - Cidade Ademar", "endereco": "R. do Campo, 118 - Cidade Júlia", "data": "24 de maio", "hora": "12h00", "atracao": "Bruninho e Davi"}, {"local": "Palco 7 Campos - Cidade Ademar", "endereco": "R. do Campo, 118 - Cidade Júlia", "data": "24 de maio", "hora": "14h30", "atracao": "Os Caras do Arrocha"}, {"local": "Palco 7 Campos - Cidade Ademar", "endereco": "R. do Campo, 118 - Cidade Júlia", "data": "24 de maio", "hora": "16h30", "atracao": "Péricles"}, {"local": "Palco Campo Limpo", "endereco": "R. Dr. Joviano Pacheco de Aguirre, 30 - Jardim Bom Refúgio", "data": "23 de maio", "hora": "17h00", "atracao": "Reginaldo Samma"}, {"local": "Palco Campo Limpo", "endereco": "R. Dr. Joviano Pacheco de Aguirre, 30 - Jardim Bom Refúgio", "data": "23 de maio", "hora": "18h00", "atracao": "DJ Zero Macgaren"}, {"local": "Palco Campo Limpo", "endereco": "R. Dr. Joviano Pacheco de Aguirre, 30 - Jardim Bom Refúgio", "data": "23 de maio", "hora": "19h30", "atracao": "Beto Barbosa"}, {"local": "Palco Campo Limpo", "endereco": "R. Dr. Joviano Pacheco de Aguirre, 30 - Jardim Bom Refúgio", "data": "23 de maio", "hora": "21h30", "atracao": "Kyan"}, {"local": "Palco Campo Limpo", "endereco": "R. Dr. Joviano Pacheco de Aguirre, 30 - Jardim Bom Refúgio", "data": "24 de maio", "hora": "00h00", "atracao": "DJ Zero Macgaren"}, {"local": "Palco Campo Limpo", "endereco": "R. Dr. Joviano Pacheco de Aguirre, 30 - Jardim Bom Refúgio", "data": "24 de maio", "hora": "10h00", "atracao": "Jotinha do Forró"}, {"local": "Palco Campo Limpo", "endereco": "R. Dr. Joviano Pacheco de Aguirre, 30 - Jardim Bom Refúgio", "data": "24 de maio", "hora": "12h00", "atracao": "Ana Rafaela"}, {"local": "Palco Campo Limpo", "endereco": "R. Dr. Joviano Pacheco de Aguirre, 30 - Jardim Bom Refúgio", "data": "24 de maio", "hora": "14h30", "atracao": "Kaique e Felipe"}, {"local": "Palco Campo Limpo", "endereco": "R. Dr. Joviano Pacheco de Aguirre, 30 - Jardim Bom Refúgio", "data": "24 de maio", "hora": "16h30", "atracao": "Guilherme e Santiago"}, {"local": "Palco Grajaú", "endereco": "R. Prof. Oscar Barreto Filho, 252 - Parque América", "data": "23 de maio", "hora": "17h00", "atracao": "Crespos Retratos"}, {"local": "Palco Grajaú", "endereco": "R. Prof. Oscar Barreto Filho, 252 - Parque América", "data": "23 de maio", "hora": "21h30", "atracao": "Pagode da 27"}, {"local": "Palco Grajaú", "endereco": "R. Prof. Oscar Barreto Filho, 252 - Parque América", "data": "24 de maio", "hora": "00h00", "atracao": "DJ Andrezinho"}, {"local": "Palco Grajaú", "endereco": "R. Prof. Oscar Barreto Filho, 252 - Parque América", "data": "24 de maio", "hora": "10h00", "atracao": "Mana Bela"}, {"local": "Palco Grajaú", "endereco": "R. Prof. Oscar Barreto Filho, 252 - Parque América", "data": "24 de maio", "hora": "12h00", "atracao": "Fênix (funk das antigas)"}, {"local": "Palco Grajaú", "endereco": "R. Prof. Oscar Barreto Filho, 252 - Parque América", "data": "24 de maio", "hora": "14h30", "atracao": "Fleezus"}, {"local": "Palco Grajaú", "endereco": "R. Prof. Oscar Barreto Filho, 252 - Parque América", "data": "24 de maio", "hora": "16h30", "atracao": "Tasha e Tracie"}, {"local": "Palco Grajaú", "endereco": "R. Prof. Oscar Barreto Filho, 252 - Parque América", "data": "24 de maio", "hora": "18h00", "atracao": "DJ Andrezinho"}, {"local": "Palco Heliópolis/Ipiranga", "endereco": "Av. Almirante Delamare, 1337 - Vila Heliópolis", "data": "23 de maio", "hora": "17h00", "atracao": "Nego Zé"}, {"local": "Palco Heliópolis/Ipiranga", "endereco": "Av. Almirante Delamare, 1337 - Vila Heliópolis", "data": "23 de maio", "hora": "18h00", "atracao": "DJ Seth 011"}, {"local": "Palco Heliópolis/Ipiranga", "endereco": "Av. Almirante Delamare, 1337 - Vila Heliópolis", "data": "23 de maio", "hora": "19h30", "atracao": "Filho do Piseiro"}, {"local": "Palco Heliópolis/Ipiranga", "endereco": "Av. Almirante Delamare, 1337 - Vila Heliópolis", "data": "23 de maio", "hora": "21h30", "atracao": "Cristiano Pipow"}, {"local": "Palco Heliópolis/Ipiranga", "endereco": "Av. Almirante Delamare, 1337 - Vila Heliópolis", "data": "24 de maio", "hora": "00h00", "atracao": "DJ Seth 011"}, {"local": "Palco Heliópolis/Ipiranga", "endereco": "Av. Almirante Delamare, 1337 - Vila Heliópolis", "data": "24 de maio", "hora": "10h00", "atracao": "Grupo Mania"}, {"local": "Palco Heliópolis/Ipiranga", "endereco": "Av. Almirante Delamare, 1337 - Vila Heliópolis", "data": "24 de maio", "hora": "12h00", "atracao": "Moa Bina"}, {"local": "Palco Heliópolis/Ipiranga", "endereco": "Av. Almirante Delamare, 1337 - Vila Heliópolis", "data": "24 de maio", "hora": "14h30", "atracao": "Dy Primeira"}, {"local": "Palco Heliópolis/Ipiranga", "endereco": "Av. Almirante Delamare, 1337 - Vila Heliópolis", "data": "24 de maio", "hora": "16h30", "atracao": "Vitor Fernandes"}, {"local": "Palco Jardim Myrna", "endereco": "Av. Antonio Carlos Benjamin dos Santos, 2945 - Jardim Myrna", "data": "23 de maio", "hora": "18h00", "atracao": "DJ Liside"}, {"local": "Palco Jardim Myrna", "endereco": "Av. Antonio Carlos Benjamin dos Santos, 2945 - Jardim Myrna", "data": "23 de maio", "hora": "19h30", "atracao": "Cintura de Mola"}, {"local": "Palco Jardim Myrna", "endereco": "Av. Antonio Carlos Benjamin dos Santos, 2945 - Jardim Myrna", "data": "23 de maio", "hora": "21h30", "atracao": "Paula Mattos"}, {"local": "Palco Jardim Myrna", "endereco": "Av. Antonio Carlos Benjamin dos Santos, 2945 - Jardim Myrna", "data": "24 de maio", "hora": "00h00", "atracao": "DJ Liside"}, {"local": "Palco Jardim Myrna", "endereco": "Av. Antonio Carlos Benjamin dos Santos, 2945 - Jardim Myrna", "data": "24 de maio", "hora": "10h00", "atracao": "Bia Soceck"}, {"local": "Palco Jardim Myrna", "endereco": "Av. Antonio Carlos Benjamin dos Santos, 2945 - Jardim Myrna", "data": "24 de maio", "hora": "12h00", "atracao": "Felipe e Rodrigo"}, {"local": "Palco Jardim Myrna", "endereco": "Av. Antonio Carlos Benjamin dos Santos, 2945 - Jardim Myrna", "data": "24 de maio", "hora": "14h30", "atracao": "Jeito Moleque"}, {"local": "Palco Jardim Myrna", "endereco": "Av. Antonio Carlos Benjamin dos Santos, 2945 - Jardim Myrna", "data": "24 de maio", "hora": "16h30", "atracao": "Pixote"}, {"local": "Palco M'Boi Mirim", "endereco": "Av. Luiz Gushiken, 2140 - Chácara Santana", "data": "23 de maio", "hora": "17h00", "atracao": "Tirambaço"}, {"local": "Palco M'Boi Mirim", "endereco": "Av. Luiz Gushiken, 2140 - Chácara Santana", "data": "23 de maio", "hora": "18h00", "atracao": "DJ Bulgarelli"}, {"local": "Palco M'Boi Mirim", "endereco": "Av. Luiz Gushiken, 2140 - Chácara Santana", "data": "23 de maio", "hora": "19h30", "atracao": "Dexter + EdiRock"}, {"local": "Palco M'Boi Mirim", "endereco": "Av. Luiz Gushiken, 2140 - Chácara Santana", "data": "23 de maio", "hora": "21h30", "atracao": "Israel e Rodolfo"}, {"local": "Palco M'Boi Mirim", "endereco": "Av. Luiz Gushiken, 2140 - Chácara Santana", "data": "24 de maio", "hora": "00h00", "atracao": "DJ Bulgarelli"}, {"local": "Palco M'Boi Mirim", "endereco": "Av. Luiz Gushiken, 2140 - Chácara Santana", "data": "24 de maio", "hora": "10h00", "atracao": "Darlan"}, {"local": "Palco M'Boi Mirim", "endereco": "Av. Luiz Gushiken, 2140 - Chácara Santana", "data": "24 de maio", "hora": "12h00", "atracao": "Pagode dos Ex"}, {"local": "Palco M'Boi Mirim", "endereco": "Av. Luiz Gushiken, 2140 - Chácara Santana", "data": "24 de maio", "hora": "14h30", "atracao": "Duquesa"}, {"local": "Palco M'Boi Mirim", "endereco": "Av. Luiz Gushiken, 2140 - Chácara Santana", "data": "24 de maio", "hora": "16h30", "atracao": "Gustavo Mioto"}, {"local": "Palco Parelheiros", "endereco": "Rua Terezinha do Prado Oliveira, 100 - Jardim Novo Parelheiros", "data": "23 de maio", "hora": "16h00", "atracao": "Junior Torres"}, {"local": "Palco Parelheiros", "endereco": "Rua Terezinha do Prado Oliveira, 100 - Jardim Novo Parelheiros", "data": "23 de maio", "hora": "17h00", "atracao": "Phelipe Soares"}, {"local": "Palco Parelheiros", "endereco": "Rua Terezinha do Prado Oliveira, 100 - Jardim Novo Parelheiros", "data": "23 de maio", "hora": "18h00", "atracao": "DJ Poiano Stella"}, {"local": "Palco Parelheiros", "endereco": "Rua Terezinha do Prado Oliveira, 100 - Jardim Novo Parelheiros", "data": "23 de maio", "hora": "19h00", "atracao": "Munhoz e Mariano"}, {"local": "Palco Parelheiros", "endereco": "Rua Terezinha do Prado Oliveira, 100 - Jardim Novo Parelheiros", "data": "23 de maio", "hora": "21h30", "atracao": "Arlindinho"}, {"local": "Palco Parelheiros", "endereco": "Rua Terezinha do Prado Oliveira, 100 - Jardim Novo Parelheiros", "data": "24 de maio", "hora": "00h00", "atracao": "DJ Poiano Stella"}, {"local": "Palco Parelheiros", "endereco": "Rua Terezinha do Prado Oliveira, 100 - Jardim Novo Parelheiros", "data": "24 de maio", "hora": "10h00", "atracao": "Valmor Santana"}, {"local": "Palco Parelheiros", "endereco": "Rua Terezinha do Prado Oliveira, 100 - Jardim Novo Parelheiros", "data": "24 de maio", "hora": "12h00", "atracao": "Bruno Rosa"}, {"local": "Palco Parelheiros", "endereco": "Rua Terezinha do Prado Oliveira, 100 - Jardim Novo Parelheiros", "data": "24 de maio", "hora": "14h30", "atracao": "Beto Barbosa"}, {"local": "Palco Parelheiros", "endereco": "Rua Terezinha do Prado Oliveira, 100 - Jardim Novo Parelheiros", "data": "24 de maio", "hora": "16h30", "atracao": "Clayton e Romário"}, {"local": "Palco Parelheiros", "endereco": "Rua Terezinha do Prado Oliveira, 100 - Jardim Novo Parelheiros", "data": "24 de maio", "hora": "19h00", "atracao": "Roberta Miranda"}]};
+
+const ZONA_INFO = {
+  "Centro":{
+    desc:"O coração de SP bate mais forte. Do Vale do Anhangabaú à Praça da Sé, 174 atrações ocupam palcos, praças e teatros num caos organizado e luminoso.",
+    bairros:"Sé, República, Santa Cecília, Bela Vista, Liberdade"
+  },
+  "Zona Leste":{
+    desc:"A maior zona da cidade, com a maior energia. A cena cultural que sempre existiu muito antes de qualquer virada.",
+    bairros:"Itaquera, Belém, São Miguel Paulista, Sapopemba, Guaianases, Cidade Tiradentes"
+  },
+  "Zona Norte":{
+    desc:"Do Tremembé ao Tucuruvi, a Zona Norte reinventa a tradição. Samba, eletrônico e rock lado a lado.",
+    bairros:"Freguesia do Ó, Brasilândia, Parada Inglesa, Tucuruvi"
+  },
+  "Zona Oeste":{
+    desc:"Da Lapa ao Butantã, a Zona Oeste concentra a cena experimental. Metal, rock e eletrônico definem esta região vanguardista.",
+    bairros:"Butantã, Lapa, Perdizes, Pinheiros"
+  },
+  "Zona Sul":{
+    desc:"Periferia que pauta a cultura. Forró, sertanejo, funk e muito movimento do Grajaú ao Heliópolis.",
+    bairros:"Grajaú, Campo Limpo, M'Boi Mirim, Heliópolis/Ipiranga, Cidade Ademar, Parelheiros, Jardim Myrna"
+  }
+};
+
+// ---- PROG STATE ----
+let curZona = "todas";
+let curDia = "todas";
+let curLocal = "todas";
+
+function getLocais(zona, dia){
+  let evs = [];
+  const zonas = zona === "todas" ? Object.keys(PROG_DATA) : [zona];
+  zonas.forEach(z => {
+    (PROG_DATA[z] || []).forEach(e => {
+      if(dia === "todas" || e.data === dia) evs.push(e);
+    });
+  });
+  const set = new Set(evs.map(e => e.local));
+  return Array.from(set).sort();
+}
+
+function renderLocalTabs(){
+  const locais = getLocais(curZona, curDia);
+  const el = document.getElementById("local-tabs");
+  if(locais.length <= 1){ el.innerHTML = ""; return; }
+  el.innerHTML = '<button class="local-tab ' + (curLocal === "todas" ? "active" : "") + '" onclick="setLocal(\'todas\',this)">Todos os locais</button>' +
+    locais.map(l => '<button class="local-tab ' + (curLocal === l ? "active" : "") + '" onclick="setLocal(\'' + l.replace(/'/g,"\\'") + '\',this)">' + l + '</button>').join("");
+}
+
+function renderProg(){
+  const grid = document.getElementById("prog-grid");
+  const countEl = document.getElementById("prog-count");
+  let evs = [];
+  const zonas = curZona === "todas" ? Object.keys(PROG_DATA) : [curZona];
+  zonas.forEach(z => {
+    (PROG_DATA[z] || []).forEach(e => {
+      if(curDia !== "todas" && e.data !== curDia) return;
+      if(curLocal !== "todas" && e.local !== curLocal) return;
+      evs.push({...e, zona: z});
+    });
+  });
+  // sort by hora
+  evs.sort((a,b) => {
+    const toMin = h => { const p = h.replace("h",":");  const [hh,mm] = p.split(":").map(Number); return hh*60+(mm||0); };
+    return toMin(a.hora) - toMin(b.hora);
+  });
+  countEl.innerHTML = '<span>' + evs.length + '</span> atrações encontradas';
+  grid.innerHTML = evs.map(e => '<div class="prog-item"><div class="prog-hora">' + e.hora + '</div><div><div class="prog-artista">' + e.atracao + '</div><div class="prog-local-txt">' + e.local + (curZona === "todas" ? ' — ' + e.zona : "") + '</div></div><div class="prog-dia-badge ' + (e.data === "23 de maio" ? "badge-23" : "badge-24") + '">' + (e.data === "23 de maio" ? "23 MAIO" : "24 MAIO") + '</div></div>').join("");
+}
+
+function setZona(z, btn){
+  document.querySelectorAll(".prog-tab").forEach(t => t.classList.remove("active"));
+  btn.classList.add("active");
+  curZona = z;
+  curLocal = "todas";
+  renderLocalTabs();
+  renderProg();
+}
+function setDia(d, btn){
+  document.querySelectorAll(".dia-btn").forEach(t => t.classList.remove("active"));
+  btn.classList.add("active");
+  curDia = d;
+  curLocal = "todas";
+  renderLocalTabs();
+  renderProg();
+}
+function setLocal(l, btn){
+  document.querySelectorAll(".local-tab").forEach(t => t.classList.remove("active"));
+  btn.classList.add("active");
+  curLocal = l;
+  renderProg();
+}
+
+renderLocalTabs();
+renderProg();
+
+// ---- MODAL ----
+function openModal(zona){
+  const info = ZONA_INFO[zona] || {};
+  const evs = PROG_DATA[zona] || [];
+  const tot = evs.length;
+  const locais = [...new Set(evs.map(e => e.local))];
+  const destaques = evs.slice(0,6);
+  document.getElementById("modal-inner").innerHTML = '<button class="modal-close" onclick="closeModal()">✕ FECHAR</button>' +
+    '<div class="modal-title">' + zona + '</div>' +
+    '<div class="modal-kicker">Guia da região • Virada Cultural 2025</div>' +
+    '<p class="modal-desc">' + (info.desc||"") + '</p>' +
+    '<div class="modal-meta"><div><div class="mm-label">Bairros</div><div class="mm-val" style="font-size:14px;font-weight:400">' + (info.bairros||"") + '</div></div><div><div class="mm-label">Total de eventos</div><div class="mm-val">' + tot + ' eventos</div></div></div>' +
+    '<div class="mm-label" style="margin-bottom:8px">' + locais.length + ' palcos e espaços</div>' +
+    '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:24px">' + locais.map(l => '<span style="font-family:Space Mono,monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:4px 10px;border:1px solid rgba(29,57,25,0.3);color:var(--texto-muted)">' + l + '</span>').join("") + '</div>' +
+    '<div class="modal-evt-label">Primeiras atrações</div>' +
+    destaques.map(e => '<div class="modal-event"><div class="me-time">' + e.hora + '</div><div class="me-name">' + e.atracao + '</div><div class="me-local">' + e.local + '</div><div class="me-data">' + e.data + '</div></div>').join("");
+  document.getElementById("modal").classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+function closeModal(){
+  document.getElementById("modal").classList.remove("open");
+  document.body.style.overflow = "";
+}
+function handleModalClick(e){ if(e.target === document.getElementById("modal")) closeModal(); }
+document.addEventListener("keydown", e => { if(e.key === "Escape") closeModal(); });
+
+// ---- COUNTDOWN ----
+function updateCD(){
+  const target = new Date("2025-05-23T18:00:00-03:00");
+  const now = new Date();
+  let diff = target - now;
+  if(diff < 0) diff = 0;
+  const days = Math.floor(diff/86400000);
+  const hrs  = Math.floor((diff%86400000)/3600000);
+  const mins = Math.floor((diff%3600000)/60000);
+  const secs = Math.floor((diff%60000)/1000);
+  document.getElementById("cd-row").innerHTML =
+    [{n:days,u:"DIAS"},{n:hrs,u:"HORAS"},{n:mins,u:"MIN"},{n:secs,u:"SEG"}]
+    .map(x => '<div class="cd-block"><span class="cd-num">' + String(x.n).padStart(2,"0") + '</span><span class="cd-unit">' + x.u + '</span></div>').join("");
+  const cta = document.getElementById("nav-cta");
+  if(diff===0) cta.textContent = "ACONTECENDO AGORA";
+  else if(days > 0) cta.textContent = days + " DIAS";
+  else cta.textContent = hrs + "H " + String(mins).padStart(2,"0") + "M";
+}
+updateCD(); setInterval(updateCD, 1000);
+
+// ---- NAV ----
+window.addEventListener("scroll", () => {
+  document.getElementById("nav").classList.toggle("scrolled", window.scrollY > 60);
+});
+
+// ---- MOBILE MENU ----
+let menuOpen = false;
+function toggleMenu(){
+  menuOpen = !menuOpen;
+  const links = document.querySelector(".nav-links");
+  links.style.cssText = menuOpen ?
+    "display:flex;flex-direction:column;position:fixed;top:0;right:0;bottom:0;width:70vw;max-width:280px;background:rgba(255,243,190,0.97);backdrop-filter:blur(16px);padding:80px 32px 32px;gap:28px;z-index:200;border-left:1px solid rgba(29,57,25,0.15)" : "";
+}
+
+function goTo(id){
+  document.querySelector(id)?.scrollIntoView({behavior:"smooth"});
+  if(menuOpen) toggleMenu();
+}
+
+// ---- CURSOR ----
+const cur = document.getElementById("cursor");
+const trail = document.getElementById("cursor-trail");
+let mx=0,my=0,tx=0,ty=0;
+document.addEventListener("mousemove", e => { mx=e.clientX; my=e.clientY; cur.style.left=mx+"px"; cur.style.top=my+"px"; });
+(function animCursor(){ tx+=(mx-tx)*0.14; ty+=(my-ty)*0.14; trail.style.left=tx+"px"; trail.style.top=ty+"px"; requestAnimationFrame(animCursor); })();
+document.querySelectorAll("button,a,.zona-card,.prog-item,.zona-list-item").forEach(el => {
+  el.addEventListener("mouseenter", () => { cur.style.width="20px"; cur.style.height="20px"; cur.style.background="var(--coral)"; });
+  el.addEventListener("mouseleave", () => { cur.style.width="12px"; cur.style.height="12px"; cur.style.background="var(--principal)"; });
+});
+
+// ---- SCROLL FADE ----
+const io = new IntersectionObserver(entries => entries.forEach(e => { if(e.isIntersecting) e.target.classList.add("visible"); }), {threshold:0.12});
+document.querySelectorAll(".fade-in").forEach(el => io.observe(el));
+</script>
+</body>
+</html>
